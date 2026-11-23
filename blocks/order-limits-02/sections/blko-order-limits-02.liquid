@@ -11,7 +11,7 @@
 {{ 'blko-ui-commerce.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'blko-ui-commerce.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'blko-order-limits-02.js' | asset_url }}" defer="defer"></script>
-{%- render 'blko-fonts-seam', tokens: s.tokens -%}
+{%- render 'blko-fonts-seam', mode: 'faces', source: s.tokens, tokens: s.tokens -%}
 {%- comment -%}
   Order limits 02, a limited drop, two per customer said by the button (seam preset; DS registry/order-limits/order-limits-02.tsx).
   From a 1152px container: one full-bleed photo (16:10) with a square panel floating top-left on it (400px, 56px in):
@@ -31,6 +31,36 @@
 {%- endcomment -%}
 {%- liquid
   assign p = s.product | default: product
+  comment
+    Store data on install: no product picked and none on the page (home, a page, a stale handle): one of the store's
+    own products: one with a quantity rule max first, then in stock with a photo, then any. Preview settings only with no products.
+  endcomment
+  if p == blank
+    for fb_x in collections.all.products limit: 50
+      if fb_x.available and fb_x.selected_or_first_available_variant.quantity_rule.max != blank
+        assign p = fb_x
+        break
+      endif
+    endfor
+  endif
+  if p == blank
+    for fb_x in collections.all.products limit: 50
+      if fb_x.available and fb_x.featured_image != blank
+        assign p = fb_x
+        break
+      endif
+    endfor
+  endif
+  if p == blank
+    assign p = collections.all.products.first
+  endif
+  comment
+    A product from the store fallback keeps its own title only: the typed title line belongs to the demo product.
+  endcomment
+  assign fb_store = false
+  if p != blank and s.product == blank and product == blank
+    assign fb_store = true
+  endif
   assign apps = section.blocks | where: 'type', '@app'
   assign sizes = section.blocks | where: 'type', 'size'
   assign live = false
@@ -128,7 +158,7 @@
       ><div class="borderlimits02__panel" data-panel
         ><div class="borderlimits02__block" data-row style="--r:0"
           >{%- if s.line != blank -%}<p class="borderlimits02__line">{{ s.line | escape }}</p>{%- endif -%}
-          <h2 class="borderlimits02__title">{{ title | escape }}{% if s.title_suffix != blank %} <span class="borderlimits02__suffix">{{ s.title_suffix | escape }}</span>{% endif %}</h2
+          <h2 class="borderlimits02__title">{{ title | escape }}{% if s.title_suffix != blank and fb_store == false %} <span class="borderlimits02__suffix">{{ s.title_suffix | escape }}</span>{% endif %}</h2
           ><div data-price>{% render 'blko-ui-price', amount: cents, cents: true, size: 'lg' %}</div
           >{%- if s.reason != blank -%}<p class="borderlimits02__reason">{{ s.reason | escape }}</p>{%- endif -%}
         </div

@@ -23,7 +23,8 @@
       root.dataset.ready = 'true';
       let s = {};
       try { s = JSON.parse(root.dataset.config); } catch (e) { return; }
-      const pct = Number(s.discount_pct) || 0;
+      // Minis filled from the store's own products (none picked yet): no % off is shown, as no discount was set up for them.
+      const pct = root.hasAttribute('data-store-fallback') ? 0 : Number(s.discount_pct) || 0;
       const money = cents => fmt(root.dataset.money, cents);
       const minis = [...root.querySelectorAll('[data-mini]')];
       const byId = id => minis.find(m => m.dataset.mini === id);

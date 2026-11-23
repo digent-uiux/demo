@@ -16,27 +16,6 @@
       });
     });
   }
-  function kitScrub(s     , name        , sel        , set                                      , ok                               ) {
-    const attr = "data-" + s.k + "-" + name, live = new Set             ();
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
-      const h = innerHeight;
-      live.forEach((el) => { const r = el.getBoundingClientRect(); set(el, Math.min(1, Math.max(0, (h - r.top) / (h + r.height)))); });
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const io = new IntersectionObserver((es) => {
-      for (const e of es) { if (e.isIntersecting) live.add(e.target               ); else live.delete(e.target               ); }
-      on();
-    }, { rootMargin: "25% 0px" });
-    kitWatch(() => document.querySelectorAll             (sel).forEach((el) => {
-      if (el.hasAttribute(attr) || !el.closest(s.scope) || (ok && !ok(el))) return;
-      el.setAttribute(attr, "");
-      io.observe(el);
-    }));
-    addEventListener("scroll", on, { passive: true });
-    addEventListener("resize", on);
-  }
   function kitWatch(scan            ) {
     scan();
     let raf = 0;
@@ -51,6 +30,5 @@
   if (w[key] || !document.documentElement.classList.contains(s.onClass)) return;
   w[key] = true;
   kitIndex(s, s.tile);
-  kitScrub(s, "k", "[data-reveal-group] h2", (el, p) => el.style.setProperty("--" + s.k + "-k", Math.min(1, Math.max(0, (p - 0.04) / 0.4)).toFixed(3)));
 })(S);
 })();

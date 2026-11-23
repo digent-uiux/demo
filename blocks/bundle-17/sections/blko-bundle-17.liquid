@@ -30,6 +30,62 @@
   assign first_full = ''
   assign slot_html = ''
   assign slot_count = 0
+  comment
+    Store data on install: a demo row (typed name, no product, or a handle the store lacks) takes one of the store's own
+    products, in stock first, never one another row shows; its demo note and pump icon are dropped. While any row runs
+    on store products, no discount shows (tiers and set % read as 0, no tier line): none was set up for them. The typed
+    demo rows stay only for a store with no products.
+  endcomment
+  assign fb_used = ','
+  assign fb_need = false
+  for block in section.blocks
+    if block.type != 'set'
+      continue
+    endif
+    for i in slots_idx
+      assign k_product = 'product_' | append: i
+      assign k_name = 'name_' | append: i
+      assign fb_x = block.settings[k_product]
+      if fb_x != blank
+        assign fb_used = fb_used | append: fb_x.handle | append: ','
+      elsif block.settings[k_name] != blank
+        assign fb_need = true
+      endif
+    endfor
+  endfor
+  assign fb_in = ''
+  assign fb_mid = ''
+  assign fb_out = ''
+  for fb_x in collections.all.products limit: 50
+    assign fb_k = ',' | append: fb_x.handle | append: ','
+    if fb_used contains fb_k or fb_x.gift_card?
+      continue
+    endif
+    if fb_x.available and fb_x.featured_image != blank
+      assign fb_in = fb_in | append: fb_x.handle | append: ','
+    elsif fb_x.available
+      assign fb_mid = fb_mid | append: fb_x.handle | append: ','
+    else
+      assign fb_out = fb_out | append: fb_x.handle | append: ','
+    endif
+  endfor
+  assign fb_list = fb_in | append: fb_mid | append: fb_out
+  assign fb_pool = fb_list | split: ','
+  assign fb_i = 0
+  assign fb_on = false
+  if fb_need and fb_list != blank
+    assign fb_on = true
+  endif
+  assign d2 = s.tier_2
+  assign d3 = s.tier_3
+  assign d4 = s.tier_4
+  assign dset = s.set_pct
+  if fb_on
+    assign d2 = 0
+    assign d3 = 0
+    assign d4 = 0
+    assign dset = 0
+  endif
 -%}
 <div class="bbundle17" data-tokens="{{ s.tokens }}" style="--pt:{{ s.padding_top }}px;--pb:{{ s.padding_bottom }}px"
 ><section class="s-bundle" id="{{ anchor }}" aria-labelledby="{{ uid }}-h"
@@ -40,7 +96,7 @@
           >{%- if s.heading_1 != blank -%}<span class="ln"><span>{{ s.heading_1 }}</span></span>{%- endif -%}
           {%- if s.heading_2 != blank -%}<span class="ln"><span>{{ s.heading_2 }}</span></span>{%- endif -%}
         </h2
-        >{%- if s.tiers_text != blank -%}<p class="s-bundle__tiers" data-rv="blur" data-rv-delay="1">{{ s.tiers_text | escape }}</p>{%- endif -%}
+        >{%- if s.tiers_text != blank and fb_on == false -%}<p class="s-bundle__tiers" data-rv="blur" data-rv-delay="1">{{ s.tiers_text | escape }}</p>{%- endif -%}
       </header
 
       >{%- for block in section.blocks -%}
@@ -56,17 +112,15 @@
           endif
           assign rows_in_set = 0
         -%}
+        {%- capture group_html -%}
         <div class="s-bundle__group" role="group" aria-labelledby="{{ gid }}" data-set="{{ set_key }}" data-name="{{ st.name | escape }}" {{ block.shopify_attributes }}
           ><div class="s-bundle__gh"
             ><h3 id="{{ gid }}">{{ st.name | escape }}{% if st.note != blank %} <span class="small">{{ st.note | escape }}</span>{% endif %}</h3
             >{%- if st.pick_label != blank -%}<button class="s-bundle__pickset" type="button" data-pick-set="{{ set_key }}">{{ st.pick_label | escape }}</button>{%- endif -%}
           </div
           ><div class="s-bundle__gbody"
-            >{%- if st.scene != blank -%}
-              {{ st.scene | image_url: width: 880 | image_tag: loading: 'lazy', widths: '200, 300, 440, 880', sizes: '(min-width: 1100px) 148px, (min-width: 861px) 112px, 76px', alt: st.scene_alt, class: 's-bundle__scene' -}}
-            {%- else -%}
-              {{ 'image' | placeholder_svg_tag: 'blko-lv3-ph s-bundle__scene' -}}
-            {%- endif -%}
+            >{%- assign set_img = blank -%}
+            {%- capture rows_html -%}
             <ul class="s-bundle__list" role="list"
               >{%- for i in slots_idx -%}
                 {%- liquid
@@ -81,6 +135,23 @@
                   assign r_name = st[k_name]
                   if p == blank and r_name == blank
                     continue
+                  endif
+                  assign r_note = st[k_note]
+                  assign r_pump = st[k_pump]
+                  if p == blank and fb_on
+                    assign fb_h = fb_pool[fb_i]
+                    assign fb_i = fb_i | plus: 1
+                    for fb_x in collections.all.products limit: 50
+                      if fb_x.handle == fb_h and fb_h != blank
+                        assign p = fb_x
+                        break
+                      endif
+                    endfor
+                    if p == blank
+                      continue
+                    endif
+                    assign r_note = ''
+                    assign r_pump = 'none'
                   endif
                   assign r_key = st[k_key] | strip | handleize
                   if r_key == blank
@@ -113,6 +184,9 @@
                     assign r_thumb = r_img | image_url: width: 200
                   endif
                   assign r_alt = r_name | escape
+                  if set_img == blank and r_img != blank
+                    assign set_img = r_img
+                  endif
                 -%}
                 <li class="s-bundle__row{% if rq > 0 %} is-on{% endif %}{% if r_sold %} is-sold{% endif %}" data-id="{{ r_key }}"{% if r_sold %} data-sold="1"{% endif %} data-variant="{{ r_variant }}" data-cents="{{ r_cents }}" data-name="{{ r_name | escape }}" data-thumb="{{ r_thumb }}">
                   {%- if r_img != blank -%}
@@ -121,8 +195,8 @@
                     {{ 'image' | placeholder_svg_tag: 'blko-lv3-ph s-bundle__thumb' -}}
                   {%- endif -%}
                   <div class="txt"
-                    ><p class="s-bundle__nm">{% if st[k_pump] != 'none' %}<i class="s-bundle__pump s-bundle__pump--{{ st[k_pump] }}"></i>{% endif %}{{ r_name | escape }}</p
-                    >{%- if st[k_note] != blank -%}<p class="small">{{ st[k_note] | escape }}</p>{%- endif -%}
+                    ><p class="s-bundle__nm">{% if r_pump != 'none' %}<i class="s-bundle__pump s-bundle__pump--{{ r_pump }}"></i>{% endif %}{{ r_name | escape }}</p
+                    >{%- if r_note != blank -%}<p class="small">{{ r_note | escape }}</p>{%- endif -%}
                     {%- if p != blank and p.has_only_default_variant == false and r_sold == false -%}
                       <select class="s-bundle__var" aria-label="{{ s.variant_aria | replace: '[name]', r_alt }}"
                         >{%- for pv in p.variants -%}<option value="{{ pv.id }}" data-cents="{{ pv.price }}"{% if pv.id == v.id %} selected{% endif %}{% unless pv.available %} disabled{% endunless %}>{{ pv.title | escape }}{% unless pv.available %}, {{ s.sold_label | escape }}{% endunless %}</option>{%- endfor -%}
@@ -154,21 +228,32 @@
                 {%- endif -%}
               {%- endfor -%}
             </ul
-          ></div
+            >{%- endcapture -%}
+            {%- assign scene = st.scene | default: set_img -%}
+            {%- if scene != blank -%}
+              {{ scene | image_url: width: 880 | image_tag: loading: 'lazy', widths: '200, 300, 440, 880', sizes: '(min-width: 1100px) 148px, (min-width: 861px) 112px, 76px', alt: st.scene_alt, class: 's-bundle__scene' -}}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'blko-lv3-ph s-bundle__scene' -}}
+            {%- endif -%}
+            {{ rows_html -}}
+          </div
         ></div
-        >{%- if st.start and rows_in_set > 0 and first_full == '' -%}{%- assign first_full = st.name -%}{%- endif -%}
+        >{%- endcapture -%}
+        {%- comment -%}A set left with no rows (the store ran out of products for it) is not shown.{%- endcomment -%}
+        {%- if rows_in_set > 0 -%}{{ group_html }}{%- endif -%}
+        {%- if st.start and rows_in_set > 0 and first_full == '' -%}{%- assign first_full = st.name -%}{%- endif -%}
       {%- endfor -%}
     </div
 
     >{%- liquid
       if first_full != ''
-        assign pct = s.set_pct
+        assign pct = dset
       elsif n >= 4
-        assign pct = s.tier_4
+        assign pct = d4
       elsif n == 3
-        assign pct = s.tier_3
+        assign pct = d3
       elsif n == 2
-        assign pct = s.tier_2
+        assign pct = d2
       else
         assign pct = 0
       endif
@@ -177,13 +262,13 @@
       if first_full != ''
         assign msg = s.msg_set | replace: '[set]', first_full | replace: '[pct]', pct
       elsif n == 0
-        assign msg = s.msg_empty | replace: '[next]', s.tier_2
+        assign msg = s.msg_empty | replace: '[next]', d2
       elsif n == 1
-        assign msg = s.msg_one | replace: '[next]', s.tier_2
+        assign msg = s.msg_one | replace: '[next]', d2
       elsif n == 2
-        assign msg = s.msg_mid | replace: '[pct]', pct | replace: '[next]', s.tier_3
+        assign msg = s.msg_mid | replace: '[pct]', pct | replace: '[next]', d3
       elsif n == 3
-        assign msg = s.msg_mid | replace: '[pct]', pct | replace: '[next]', s.tier_4
+        assign msg = s.msg_mid | replace: '[pct]', pct | replace: '[next]', d4
       else
         assign msg = s.msg_max | replace: '[pct]', pct
       endif
@@ -203,11 +288,11 @@
       else
         assign cta_text = s.cta_add | replace: '[amount]', total_money
       endif
-      assign tiers = s.tier_2 | append: ',' | append: s.tier_3 | append: ',' | append: s.tier_4 | split: ','
+      assign tiers = d2 | append: ',' | append: d3 | append: ',' | append: d4 | split: ','
       comment
         No discount set (every tier and the set % at 0): no tier track, no tier message, no savings line.
       endcomment
-      assign disc_sum = s.tier_2 | plus: s.tier_3 | plus: s.tier_4 | plus: s.set_pct
+      assign disc_sum = d2 | plus: d3 | plus: d4 | plus: dset
       if disc_sum > 0
         assign has_disc = true
       else
@@ -254,7 +339,7 @@
   ></div
   ><script type="application/json" data-bundle-config>
     {
-      "t2": {{ s.tier_2 | json }}, "t3": {{ s.tier_3 | json }}, "t4": {{ s.tier_4 | json }}, "set": {{ s.set_pct | json }},
+      "t2": {{ d2 | json }}, "t3": {{ d3 | json }}, "t4": {{ d4 | json }}, "set": {{ dset | json }},
       "msg_set": {{ s.msg_set | json }}, "msg_empty": {{ s.msg_empty | json }}, "msg_one": {{ s.msg_one | json }},
       "msg_mid": {{ s.msg_mid | json }}, "msg_max": {{ s.msg_max | json }},
       "item_one": {{ s.item_one | json }}, "item_many": {{ s.item_many | json }},

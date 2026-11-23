@@ -11,7 +11,7 @@
 {{ 'blko-ui-commerce.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'blko-ui-commerce.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'blko-pre-order-01.js' | asset_url }}" defer="defer"></script>
-{%- render 'blko-fonts-seam', tokens: s.tokens -%}
+{%- render 'blko-fonts-seam', mode: 'faces', source: s.tokens, tokens: s.tokens -%}
 {%- comment -%}
   Pre-order 01, coat drop with ship date and production bar (seam preset; DS registry/pre-order/pre-order-01.tsx).
   Photo 7/12 (3:4, head to shin) with a close-up on its lower right (the product's second image, else the tie belt
@@ -28,6 +28,37 @@
 {%- endcomment -%}
 {%- liquid
   assign p = s.product | default: product
+  comment
+    Store data on install: no product picked and none on the page (home, a page, a stale handle): one of the store's
+    own products: one that sells on pre-order first, then in stock with a photo, then any. Preview settings only with no products.
+  endcomment
+  if p == blank
+    for fb_x in collections.all.products limit: 50
+      assign fb_v = fb_x.selected_or_first_available_variant
+      if fb_x.selling_plan_groups.size > 0 or fb_v.inventory_policy == 'continue'
+        assign p = fb_x
+        break
+      endif
+    endfor
+  endif
+  if p == blank
+    for fb_x in collections.all.products limit: 50
+      if fb_x.available and fb_x.featured_image != blank
+        assign p = fb_x
+        break
+      endif
+    endfor
+  endif
+  if p == blank
+    assign p = collections.all.products.first
+  endif
+  comment
+    A product from the store fallback keeps its own title only: the typed title line belongs to the demo product.
+  endcomment
+  assign fb_store = false
+  if p != blank and s.product == blank and product == blank
+    assign fb_store = true
+  endif
   assign apps = section.blocks | where: 'type', '@app'
   assign live = false
   assign preview = false
@@ -96,7 +127,7 @@
   ><div class="bpreorder01__buy"
     ><div class="bpreorder01__head"
       >{%- if s.kicker != blank -%}<p class="blko-ui-text--label bpreorder01__kicker"{% if live %} data-kicker{% unless is_pre %} hidden{% endunless %}{% endif %}>{{ s.kicker | escape }}</p>{%- endif -%}
-      <h2 class="blko-ui-text--h1 bpreorder01__title">{{ title | escape }}{%- if s.subtitle != blank -%} <span class="blko-ui-text--h3 bpreorder01__sub">{{ s.subtitle | escape }}</span>{%- endif -%}</h2
+      <h2 class="blko-ui-text--h1 bpreorder01__title">{{ title | escape }}{%- if s.subtitle != blank and fb_store == false -%} <span class="blko-ui-text--h3 bpreorder01__sub">{{ s.subtitle | escape }}</span>{%- endif -%}</h2
       >{%- if live -%}
         <div data-price>{%- render 'blko-ui-price', amount: v.price, compareAt: v.compare_at_price, cents: true, size: 'lg' -%}</div
       >{%- elsif preview -%}
