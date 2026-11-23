@@ -3,6 +3,7 @@
 <script src="{{ 'blko-seam-motion.js' | asset_url }}" defer="defer"></script>
 {%- liquid
   assign s = section.settings
+  assign blko_apps = section.blocks | where: 'type', '@app'
 -%}
 {%- liquid
   # "Follow my theme" (default): on a theme without body.blko-theme, the block takes the theme's fonts (Dawn
@@ -190,7 +191,7 @@
         >{%- if plan != nil -%}<input type="hidden" name="selling_plan" value="{{ plan.id }}">{%- endif -%}
         {%- unless p.has_only_default_variant -%}
           {%- for opt in p.options_with_values -%}
-            <fieldset class="bpreorder01__set" data-opt="{{ forloop.index0 }}"
+            <fieldset class="bpreorder01__set" data-blko-own data-opt="{{ forloop.index0 }}"
               ><legend class="blko-ui-text--small bpreorder01__legend"><span><span class="bpreorder01__muted">{{ opt.name | escape }}:</span> <span data-val>{{ opt.selected_value | escape }}</span></span>{%- if forloop.last and s.guide_label != blank -%}<a href="{{ s.guide_url | default: routes.root_url }}" class="bpreorder01__guide">{{ s.guide_label | escape }}</a>{%- endif -%}</legend
               ><div class="bpreorder01__opts" data-blko-ui-options
                 >{%- for val in opt.values -%}
@@ -206,7 +207,7 @@
             ></fieldset
           >{%- endfor -%}
         {%- endunless -%}
-        <div class="bpreorder01__cta"
+        <div class="bpreorder01__cta" data-blko-own
           >{%- capture lbl -%}<span data-label>{%- if plan != nil or is_pre -%}{{ s.button_label | escape }}{%- elsif v.available -%}{{ s.instock_label | escape }}{%- else -%}{{ s.sold_out_label | escape }}{%- endif -%}</span>{%- endcapture -%}
           {%- if v.available or plan != nil -%}
             {%- render 'blko-ui-button', type: 'submit', size: 'lg', full: true, children: lbl, attrs: 'data-add' -%}
@@ -217,7 +218,7 @@
         ><script type="application/json" data-variants>[{%- for x in p.variants -%}{"id":{{ x.id }},"o":{{ x.options | json }},"a":{{ x.available | json }},"pre":{% if plan != nil %}true{% elsif x.inventory_management == 'shopify' and x.inventory_policy == 'continue' and x.inventory_quantity <= 0 %}true{% else %}false{% endif %},"p":{{ x.price | money | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>{%- endform -%}
     {%- elsif preview -%}
       {%- assign colours = s.preview_colours | split: ',' -%}
-      <fieldset class="bpreorder01__set"
+      <fieldset class="bpreorder01__set" data-blko-own
         ><legend class="blko-ui-text--small bpreorder01__legend"><span><span class="bpreorder01__muted">{{ s.colour_label | escape }}:</span> <span data-val>{{ s.preview_colour | escape }}</span></span></legend
         ><div class="bpreorder01__opts bpreorder01__opts--swatch" data-blko-ui-options
           >{%- for c in colours -%}
@@ -230,7 +231,7 @@
         </div
       ></fieldset
       >{%- assign sizes = s.preview_sizes | split: ',' -%}
-      <fieldset class="bpreorder01__set"
+      <fieldset class="bpreorder01__set" data-blko-own
         ><legend class="blko-ui-text--small bpreorder01__legend"><span><span class="bpreorder01__muted">{{ s.size_label | escape }}:</span> <span data-val>{{ s.preview_size | escape }}</span></span>{%- if s.guide_label != blank -%}<a href="{{ s.guide_url | default: routes.root_url }}" class="bpreorder01__guide">{{ s.guide_label | escape }}</a>{%- endif -%}</legend
         ><div class="bpreorder01__opts" data-blko-ui-options
           >{%- for z in sizes -%}
@@ -240,11 +241,11 @@
           {%- endfor -%}
         </div
       ></fieldset
-      ><div class="bpreorder01__cta"
+      ><div class="bpreorder01__cta" data-blko-own
         >{%- render 'blko-ui-button', size: 'lg', full: true, children: s.button_label -%}
       </div
     >{%- else -%}
-      <div class="bpreorder01__cta"
+      <div class="bpreorder01__cta" data-blko-own
         >{%- render 'blko-ui-button', href: s.link_url, size: 'lg', full: true, children: s.link_label -%}
       </div
     >{%- endif -%}
@@ -280,7 +281,7 @@
   </div
 ></div
 >{%- endcapture -%}
-<div class="bpreorder01{% if s.tokens == 'theme' and blko_scid != blank %} color-{{ blko_scid }}{% endif %}" data-tokens="{{ s.tokens }}"{% if s.tokens == 'theme' %} data-scheme="{{ blko_scid }}"{% if c_bg != blank and c_tx != blank %} data-th-c{% endif %}{% if s.theme_values %} data-th-fixed{% endif %}{% endif %} style="--pt:{{ s.padding_top }}px;--pb:{{ s.padding_bottom }}px" data-bpreorder01 data-t-pre="{{ s.button_label | escape }}" data-t-in="{{ s.instock_label | escape }}" data-t-sold="{{ s.sold_out_label | escape }}" data-t-unavailable="{{ s.unavailable_label | escape }}"
+<div class="bpreorder01{% if s.tokens == 'theme' and blko_scid != blank %} color-{{ blko_scid }}{% endif %}" data-tokens="{{ s.tokens }}"{% if s.tokens == 'theme' %} data-scheme="{{ blko_scid }}"{% if c_bg != blank and c_tx != blank %} data-th-c{% endif %}{% if s.theme_values %} data-th-fixed{% endif %}{% endif %} style="--pt:{{ s.padding_top }}px;--pb:{{ s.padding_bottom }}px"{% if blko_apps.size > 0 %} data-app-on{% endif %} data-bpreorder01 data-t-pre="{{ s.button_label | escape }}" data-t-in="{{ s.instock_label | escape }}" data-t-sold="{{ s.sold_out_label | escape }}" data-t-unavailable="{{ s.unavailable_label | escape }}"
   >{%- render 'blko-ui-section', surface: 'bg', label: s.label, children: body -%}
 </div
 

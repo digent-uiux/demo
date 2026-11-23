@@ -96,3 +96,7 @@ or keep **Colors, fonts, corners** on "Follow my theme" (the default), which nee
 | `selected` | checkbox | Selected | False |
 | `product` | product | Product |  |
 | `image` | image_picker | Photo |  |
+
+## Apps
+
+Add an app's block to this section's app slot (Theme Editor, Add block, Apps) to use the app's own widget inside this layout: the heading and layout stay, and this block's own picker hides, so a shopper never sees two. With the app's widget left auto-inserted elsewhere on the page, turn that off in the app's settings instead; the app's discounts still apply at checkout.

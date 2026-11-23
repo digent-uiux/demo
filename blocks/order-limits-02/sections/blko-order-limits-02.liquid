@@ -3,6 +3,7 @@
 <script src="{{ 'blko-seam-motion.js' | asset_url }}" defer="defer"></script>
 {%- liquid
   assign s = section.settings
+  assign blko_apps = section.blocks | where: 'type', '@app'
 -%}
 {%- liquid
   # "Follow my theme" (default): on a theme without body.blko-theme, the block takes the theme's fonts (Dawn
@@ -189,7 +190,7 @@
 -%}
 {%- capture total_html -%}{%- render 'blko-ui-money', amount: total, cents: true -%}{%- endcapture -%}
 {%- capture add_html -%}<span data-add-label>{{ s.add_label | replace: '[n]', q_min_s | replace: '[total]', total_html | escape }}</span>{%- endcapture -%}
-<div class="borderlimits02{% if s.tokens == 'theme' and blko_scid != blank %} color-{{ blko_scid }}{% endif %}" data-tokens="{{ s.tokens }}"{% if s.tokens == 'theme' %} data-scheme="{{ blko_scid }}"{% if c_bg != blank and c_tx != blank %} data-th-c{% endif %}{% if s.theme_values %} data-th-fixed{% endif %}{% endif %} style="--pt:{{ s.padding_top }}px;--pb:{{ s.padding_bottom }}px" data-borderlimits02{% if live %} data-live{% endif %} data-limit="{{ s.limit }}" data-cap="{{ cap }}" data-bag="{{ in_bag }}" data-cents="{{ cents }}" data-money="{{ shop.money_format | escape }}" data-t-bag="{{ s.in_bag | escape }}" data-made="{{ s.made }}" data-t-stock="{{ s.stock_text | escape }}" data-t-untracked="{{ s.untracked_text | escape }}" data-t-limit="{{ s.at_limit | escape }}" data-t-add="{{ s.add_label | escape }}" data-t-added="{{ s.added_label | escape }}" data-t-error="{{ s.add_error | escape }}" data-t-sold="{{ s.sold_label | escape }}"
+<div class="borderlimits02{% if s.tokens == 'theme' and blko_scid != blank %} color-{{ blko_scid }}{% endif %}" data-tokens="{{ s.tokens }}"{% if s.tokens == 'theme' %} data-scheme="{{ blko_scid }}"{% if c_bg != blank and c_tx != blank %} data-th-c{% endif %}{% if s.theme_values %} data-th-fixed{% endif %}{% endif %} style="--pt:{{ s.padding_top }}px;--pb:{{ s.padding_bottom }}px"{% if blko_apps.size > 0 %} data-app-on{% endif %} data-borderlimits02{% if live %} data-live{% endif %} data-limit="{{ s.limit }}" data-cap="{{ cap }}" data-bag="{{ in_bag }}" data-cents="{{ cents }}" data-money="{{ shop.money_format | escape }}" data-t-bag="{{ s.in_bag | escape }}" data-made="{{ s.made }}" data-t-stock="{{ s.stock_text | escape }}" data-t-untracked="{{ s.untracked_text | escape }}" data-t-limit="{{ s.at_limit | escape }}" data-t-add="{{ s.add_label | escape }}" data-t-added="{{ s.added_label | escape }}" data-t-error="{{ s.add_error | escape }}" data-t-sold="{{ s.sold_label | escape }}"
   >{%- if live or preview -%}
   <section class="borderlimits02__band" aria-label="{{ title | escape }}"
     ><div class="borderlimits02__media"
@@ -230,10 +231,10 @@
           >{%- if apps.size > 0 -%}
             <div class="borderlimits02__apps">{%- for block in apps -%}{% render block %}{%- endfor -%}</div
           >{%- else -%}
-            <p class="borderlimits02__rule"><span class="borderlimits02__rule-on">{{ rule_text | escape }}<span class="borderlimits02__under" data-under data-on="{% if q_min >= cap %}true{% else %}false{% endif %}"></span></span>{% if s.rule_note != blank %} <span class="borderlimits02__muted">{{ s.rule_note | escape }}</span>{% endif %}</p
+            <p class="borderlimits02__rule" data-blko-own><span class="borderlimits02__rule-on">{{ rule_text | escape }}<span class="borderlimits02__under" data-under data-on="{% if q_min >= cap %}true{% else %}false{% endif %}"></span></span>{% if s.rule_note != blank %} <span class="borderlimits02__muted">{{ s.rule_note | escape }}</span>{% endif %}</p
             >{%- render 'blko-ui-app-cta', app: 'Avada Order Limits Quantity', url: 'https://apps.shopify.com/avada-order-limit', slug: 'order-limits', line: s.app_line -%}
           {%- endif -%}
-          <form action="{{ routes.cart_add_url }}" method="post" class="borderlimits02__row" data-form
+          <form action="{{ routes.cart_add_url }}" method="post" class="borderlimits02__row" data-form data-blko-keep
             ><input type="hidden" name="id" value="{% if live %}{{ v.id }}{% endif %}" data-id
             >{%- if sold_out or full -%}
               {%- render 'blko-ui-quantity', value: q_min, min: q_min, max: q_min, label: s.qty_label, className: 'borderlimits02__qty is-off' -%}
