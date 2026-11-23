@@ -76,7 +76,7 @@ or keep **Colors, fonts, corners** on "Follow my theme" (the default), which nee
 | `variant_aria` | text | Variant menu (screen readers) | Choose a variant of [name] |
 | `sold_label` | text | Sold out label | Sold out |
 | `tokens` | select | Colors, fonts, corners | theme |
-| `color_scheme` | color_scheme | Color scheme | scheme-1 |
+| `color_scheme` | text | Color scheme id | scheme-1 |
 | `theme_values` | checkbox | Use the fonts and corners below | False |
 | `heading_font` | font_picker | Heading font | assistant_n4 |
 | `body_font` | font_picker | Body font | assistant_n4 |

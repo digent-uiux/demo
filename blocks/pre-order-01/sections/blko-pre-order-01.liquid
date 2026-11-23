@@ -10,8 +10,8 @@
   # type_header_font / type_body_font, Horizon type_heading_font, Blocko and Lather font_heading / font_body), the
   # section's colour scheme and the theme's corners. Inside a Blocko theme (body.blko-theme) the CSS rule below does
   # not match: that theme's tokens apply. A value the theme does not give keeps the bundled preset.
-  # The color_scheme setting is a color_scheme object on Shopify: read its .settings; indexing
-  # settings.color_schemes with the object finds nothing (store test 23/11). The id string is the fallback.
+  # color_scheme is a text setting (a scheme id, works in themes without colour schemes). An older install may still
+  # hold a color_scheme object: read its .settings first, then look the id up in settings.color_schemes.
   assign blko_scid = s.color_scheme.id | default: s.color_scheme
   assign blko_hf = settings.type_header_font | default: settings.type_heading_font | default: settings.font_heading | default: settings.heading_font
   assign blko_bf = settings.type_body_font | default: settings.font_body | default: settings.body_font | default: blko_hf
@@ -556,10 +556,11 @@
       "info": "Follow my theme: the theme's heading and body fonts, the colour scheme below and the theme's corners."
     },
     {
-      "type": "color_scheme",
+      "type": "text",
       "id": "color_scheme",
-      "label": "Color scheme",
-      "default": "scheme-1"
+      "label": "Color scheme id",
+      "default": "scheme-1",
+      "info": "One of your theme's colour scheme ids (scheme-1, scheme-2…). Themes without colour schemes ignore it."
     },
     {
       "type": "checkbox",
