@@ -4,12 +4,43 @@
 {%- liquid
   assign s = section.settings
 -%}
+{%- liquid
+  # "Follow my theme" (default): on a theme that is not a Blocko theme, the block takes the theme's fonts
+  # (Dawn type_header_font / type_body_font, Horizon type_heading_font), the section's colour scheme and the theme's
+  # corners. Inside a Blocko theme (body.blko-theme) the CSS rule below does not match: that theme's tokens apply.
+  # A value the theme does not give keeps the bundled preset.
+  assign blko_hf = settings.type_header_font | default: settings.type_heading_font
+  assign blko_bf = settings.type_body_font | default: blko_hf
+  assign blko_sc = settings.color_schemes[s.color_scheme].settings
+  assign c_bg = blko_sc.background
+  assign c_tx = blko_sc.text | default: blko_sc.foreground
+  assign c_bt = blko_sc.button | default: blko_sc.primary_button_background | default: c_tx
+  assign c_bl = blko_sc.button_label | default: blko_sc.primary_button_text | default: c_bg
+  assign c_bd = blko_sc.border | default: blko_sc.input_border
+  if c_bd == blank
+    assign c_bd = 'color-mix(in oklab,' | append: c_tx | append: ' 16%,' | append: c_bg | append: ')'
+  endif
+  assign blko_rb = settings.buttons_radius | default: settings.button_border_radius_primary
+  assign blko_rc = settings.product_card_corner_radius | default: settings.card_corner_radius | default: settings.media_radius
+  assign blko_ri = settings.media_radius | default: blko_rc
+-%}
+{%- if s.tokens == 'theme' -%}{%- capture blko_v -%}
+{%- if blko_hf != blank -%}--blko-font-heading:"{{ blko_hf.family }}",{{ blko_hf.fallback_families }};--blko-font-display:"{{ blko_hf.family }}",{{ blko_hf.fallback_families }};--blko-font-condensed:"{{ blko_hf.family }}",{{ blko_hf.fallback_families }};--blko-font-weight-heading:{{ blko_hf.weight }};--blko-theme-heading-tracking:normal;--blko-theme-heading-case:none;--blko-heading-transform:none;--blko-heading-style:normal;--blko-theme-button-case:none;--blko-theme-button-tracking:normal;{%- endif -%}
+{%- if blko_bf != blank -%}--blko-font-body:"{{ blko_bf.family }}",{{ blko_bf.fallback_families }};--blko-font-mono:"{{ blko_bf.family }}",{{ blko_bf.fallback_families }};{%- endif -%}
+{%- if c_bg != blank and c_tx != blank -%}--blko-color-bg:{{ c_bg }};--blko-color-text:{{ c_tx }};--blko-color-button:{{ c_bt }};--blko-color-button-text:{{ c_bl }};--blko-color-on-color:{{ c_bl }};--blko-color-accent:{{ c_bt }};--blko-color-sale:{{ c_tx }};--blko-color-input-bg:{{ c_bg }};--blko-color-input-text:{{ c_tx }};--blko-color-button-hover:color-mix(in oklab,{{ c_bt }} 86%,{{ c_bg }});--blko-color-border:{{ c_bd }};--blko-color-bg-alt:color-mix(in oklab,{{ c_tx }} 6%,{{ c_bg }});--blko-color-text-muted:color-mix(in oklab,{{ c_tx }} 68%,{{ c_bg }});--blko-color-announcement-bg:{{ c_bt }};--blko-color-announcement-text:{{ c_bl }};--blko-color-footer-bg:color-mix(in oklab,{{ c_tx }} 12%,{{ c_bg }});--blko-color-footer-text:{{ c_tx }};--blko-color-pop-1:color-mix(in oklab,{{ c_tx }} 30%,{{ c_bg }});--blko-color-on-pop-1:{{ c_tx }};--blko-color-pop-2:color-mix(in oklab,{{ c_tx }} 12%,{{ c_bg }});--blko-color-on-pop-2:{{ c_tx }};--blko-color-pop-3:{{ c_bt }};--blko-color-on-pop-3:{{ c_bl }};--blko-color-pop-4:color-mix(in oklab,#fff 55%,{{ c_bg }});--blko-color-on-pop-4:{{ c_tx }};--blko-shadow-sm:0 1px 2px color-mix(in oklab,{{ c_tx }} 6%,transparent);--blko-shadow-md:0 20px 40px color-mix(in oklab,{{ c_tx }} 12%,transparent);{%- endif -%}
+{%- if blko_rb != blank -%}--blko-radius-button:{{ blko_rb }}px;--blko-theme-radius-button:{{ blko_rb }}px;{%- endif -%}
+{%- if blko_rc != blank -%}--blko-radius-card:{{ blko_rc }}px;--blko-radius-base:{{ blko_rc }}px;--blko-radius-panel:{{ blko_rc | times: 2 }}px;--blko-radius-sm:min(8px,{{ blko_rc }}px);{%- endif -%}
+{%- if blko_ri != blank -%}--blko-radius-image:{{ blko_ri }}px;{%- endif -%}
+{%- endcapture -%}
+{%- if blko_v != blank -%}<style>{%- if blko_hf != blank -%}{{ blko_hf | font_face: font_display: 'swap' }}{%- endif -%}{%- if blko_bf != blank and blko_bf != blko_hf -%}{{ blko_bf | font_face: font_display: 'swap' }}{%- endif -%}#shopify-section-{{ section.id }} .bbundle17[data-tokens="theme"]:not(.blko-theme .bbundle17){ {{- blko_v -}} }</style>{%- endif -%}
+{%- endif -%}
 {{ 'blko-ui-core.css' | asset_url | stylesheet_tag }}
 {{ 'blko-bundle-17.css' | asset_url | stylesheet_tag }}
 <script data-blko-ui-gate>try{if(!new URLSearchParams(location.search).has('static')&&!navigator.webdriver&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('blko-ui-load')}catch(e){}</script>
 <script src="{{ 'blko-ui-motion.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'blko-bundle-17.js' | asset_url }}" defer="defer"></script>
 {%- render 'blko-fonts-lather', mode: 'faces', source: s.tokens, tokens: s.tokens -%}
+{%- if s.tokens == 'theme' and blko_hf == blank -%}{%- render 'blko-fonts-lather', mode: 'faces', source: 'preset', tokens: 'preset' -%}{%- endif -%}
 {%- comment -%}
   Lather v3 build-your-own bundle (v3 theme section blko-lv3-bundle). Left: set blocks (name, note, scene photo, up to
   3 product rows with a quantity stepper and a "pick" link). Right: a sticky "Your set" panel with 4 slots, a tier
@@ -611,16 +642,22 @@
       "label": "Colors, fonts, corners",
       "options": [
         {
-          "value": "preset",
-          "label": "Bundled preset (Lather)"
+          "value": "theme",
+          "label": "Follow my theme"
         },
         {
-          "value": "theme",
-          "label": "Read the theme's tokens"
+          "value": "preset",
+          "label": "Bundled preset (Lather)"
         }
       ],
-      "default": "preset",
-      "info": "Reads the design tokens a Blocko theme sets (--blko-color-bg, --blko-font-heading, --blko-radius-card, --blko-theme-button-case…)."
+      "default": "theme",
+      "info": "Follow my theme: the theme's heading and body fonts, the colour scheme below and the theme's corners."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
     },
     {
       "type": "header",

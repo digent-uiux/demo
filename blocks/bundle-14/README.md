@@ -68,9 +68,12 @@ or switch **Colors, fonts, corners** to the theme's tokens.
 | `save` | text | Save | Save |
 | `error` | text | Error | The kit could not be added. Try again. |
 | `discount_pct` | range | Full kit, % off | 20 |
+| `kit_size` | range | Minis in a full kit | 4 |
+| `cap_ml` | range | Pouch limit | 100 |
 | `sold` | text | Sold out label | Sold out |
 | `variant_aria` | text | Variant menu (screen readers) | Choose a variant of [name] |
-| `tokens` | select | Colors, fonts, corners | preset |
+| `tokens` | select | Colors, fonts, corners | theme |
+| `color_scheme` | color_scheme | Color scheme | scheme-1 |
 | `padding_top` | range | Top padding | 80 |
 | `padding_bottom` | range | Bottom padding | 80 |
 

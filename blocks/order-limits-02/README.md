@@ -78,7 +78,8 @@ or switch **Colors, fonts, corners** to the theme's tokens.
 | `preview_left` | number | Left | 38 |
 | `option_label` | text | Option name | Size |
 | `preview_size` | text | Picked size | S |
-| `tokens` | select | Colors, fonts, corners | preset |
+| `tokens` | select | Colors, fonts, corners | theme |
+| `color_scheme` | color_scheme | Color scheme | scheme-1 |
 | `padding_top` | range | Top padding | 0 |
 | `padding_bottom` | range | Bottom padding | 0 |
 

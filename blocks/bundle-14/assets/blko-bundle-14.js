@@ -25,6 +25,8 @@
       try { s = JSON.parse(root.dataset.config); } catch (e) { return; }
       // Minis filled from the store's own products (none picked yet): no % off is shown, as no discount was set up for them.
       const pct = root.hasAttribute('data-store-fallback') ? 0 : Number(s.discount_pct) || 0;
+      // N minis and a CAP in ml, both checked in Liquid so the kit can always be filled (CAP 0 = no size limit).
+      const N = Number(root.dataset.n) || 4, CAP = Number(root.dataset.cap) || 0;
       const money = cents => fmt(root.dataset.money, cents);
       const minis = [...root.querySelectorAll('[data-mini]')];
       const byId = id => minis.find(m => m.dataset.mini === id);
@@ -32,24 +34,24 @@
       const add = root.querySelector('[data-add]');
       const error = root.querySelector('.bbundle14__error');
       const cache = new Map();
-      let kit = minis.filter(m => m.dataset.initial === 'true' && !m.dataset.sold).map(m => m.dataset.mini);
+      let kit = minis.filter(m => m.dataset.initial === 'true' && !m.dataset.sold).map(m => m.dataset.mini).slice(0, N);
       let added = false;
       const render = () => {
         const ml = kit.reduce((n, id) => n + Number(byId(id).dataset.ml), 0);
         const full = kit.reduce((n, id) => n + Number(byId(id).dataset.cents), 0);
-        const ready = kit.length === 4 && ml <= 100;
+        const ready = kit.length === N && (!CAP || ml <= CAP);
         const sale = ready && pct > 0;
         minis.forEach(m => {
-          const on = kit.includes(m.dataset.mini), over = ml + Number(m.dataset.ml) - 100;
-          const why = on ? '' : m.dataset.sold ? s.sold : kit.length >= 4 ? s.four : over > 0 ? s.over.replace('[amount]', over) : '';
+          const on = kit.includes(m.dataset.mini), over = CAP ? ml + Number(m.dataset.ml) - CAP : 0;
+          const why = on ? '' : m.dataset.sold ? s.sold : kit.length >= N ? s.four.replace('[count]', N) : over > 0 ? s.over.replace('[amount]', over) : '';
           m.disabled = !!why;
           m.setAttribute('aria-pressed', String(on));
-          m.setAttribute('aria-label', m.dataset.name + ', ' + m.dataset.ml + ' ml, ' + money(Number(m.dataset.cents)) + (why ? '. ' + why : ''));
+          m.setAttribute('aria-label', m.dataset.name + ', ' + (Number(m.dataset.ml) ? m.dataset.ml + ' ml, ' : '') + money(Number(m.dataset.cents)) + (why ? '. ' + why : ''));
           m.querySelector('[data-check]').hidden = !on;
           m.querySelector('[data-plus]').hidden = on;
           m.querySelector('[data-price]').textContent = why || money(Number(m.dataset.cents));
         });
-        const wanted = kit.concat(Array.from({ length: 4 - kit.length }, (_, i) => 'empty-' + (kit.length + i)));
+        const wanted = kit.concat(Array.from({ length: Math.max(0, N - kit.length) }, (_, i) => 'empty-' + (kit.length + i)));
         for (const [id, node] of cache) if (!wanted.includes(id)) { node.remove(); cache.delete(id); }
         wanted.forEach((id, i) => {
           let node = cache.get(id);
@@ -65,12 +67,16 @@
           }
           if (slots.children[i] !== node) slots.insertBefore(node, slots.children[i] || null);
         });
-        root.querySelector('[data-volume]').textContent = ml + ' / 100 ml';
-        root.querySelector('[role=meter]').setAttribute('aria-valuenow', ml);
-        const fill = root.querySelector('[data-fill]');
-        fill.style.width = Math.min(100, ml) + '%';
-        fill.toggleAttribute('data-high', ml > 85);
-        root.querySelector('[data-count]').textContent = (kit.length < 4 ? s.pick.replace('[amount]', 4 - kit.length) : s.complete) + ', ' + kit.length + ' ' + s.of + ' 4';
+        if (CAP) {
+          root.querySelector('[data-volume]').textContent = ml + ' / ' + CAP + ' ml';
+          const meter = root.querySelector('[role=meter]');
+          meter.setAttribute('aria-valuemax', CAP);
+          meter.setAttribute('aria-valuenow', ml);
+          const fill = root.querySelector('[data-fill]');
+          fill.style.width = Math.min(100, ml / CAP * 100) + '%';
+          fill.toggleAttribute('data-high', ml > CAP * .85);
+        }
+        root.querySelector('[data-count]').textContent = (kit.length < N ? s.pick.replace('[amount]', N - kit.length) : s.complete) + ', ' + kit.length + ' ' + s.of + ' ' + N;
         const total = root.querySelector('[data-total]');
         total.hidden = !kit.length;
         const amount = total.querySelector('.blko-ui-price__amount');
@@ -100,7 +106,7 @@
         if (!m || m.dataset.sold) return;
         added = false;
         error.hidden = true;
-        kit = kit.includes(id) ? kit.filter(x => x !== id) : kit.length < 4 ? [...kit, id] : kit;
+        kit = kit.includes(id) ? kit.filter(x => x !== id) : kit.length < N ? [...kit, id] : kit;
         render();
       };
       minis.forEach(m => m.addEventListener('click', () => toggle(m.dataset.mini)));

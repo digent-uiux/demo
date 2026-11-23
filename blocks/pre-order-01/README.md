@@ -87,7 +87,8 @@ or switch **Colors, fonts, corners** to the theme's tokens.
 | `size_label` | text | Size label | Size |
 | `preview_sizes` | text | Sizes | XS, S, M, L, XL |
 | `preview_size` | text | Picked size | M |
-| `tokens` | select | Colors, fonts, corners | preset |
+| `tokens` | select | Colors, fonts, corners | theme |
+| `color_scheme` | color_scheme | Color scheme | scheme-1 |
 | `padding_top` | range | Top padding | 80 |
 | `padding_bottom` | range | Bottom padding | 80 |
 

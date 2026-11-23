@@ -75,7 +75,8 @@ or switch **Colors, fonts, corners** to the theme's tokens.
 | `more_aria` | text | Plus button (screen readers) | One more [name] |
 | `variant_aria` | text | Variant menu (screen readers) | Choose a variant of [name] |
 | `sold_label` | text | Sold out label | Sold out |
-| `tokens` | select | Colors, fonts, corners | preset |
+| `tokens` | select | Colors, fonts, corners | theme |
+| `color_scheme` | color_scheme | Color scheme | scheme-1 |
 | `padding_top` | range | Top padding | 0 |
 | `padding_bottom` | range | Bottom padding | 0 |
 
