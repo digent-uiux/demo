@@ -1,3 +1,4 @@
+/* Block copy (block-gen.py kit_for_block): acts inside Blocko blocks only; pictures never move on scroll. */
 /* Seam motion kit (Liquid half of components/ui/seam-motion.tsx; docs/plans/theme-motion-kits-A-report.md). CSS does the motion;
    this only (1) adds html.blko-m when motion is allowed (no ?static, no reduced motion, not an automated browser), the
    same rule as the DS head script, and (2) gives the theme's generic sections the DS scroll reveal: each section's inner

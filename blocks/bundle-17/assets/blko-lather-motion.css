@@ -1,28 +1,34 @@
+/* Block copy (block-gen.py kit_for_block): rules act inside Blocko blocks only, never on the theme around them. */
+@keyframes lather-rise { from { opacity: 0; transform: translateY(calc(var(--blko-motion-distance, 12px) * .6)); } }
+@keyframes lather-fade { from { opacity: 0; } }
+@keyframes lather-focus { from { opacity: 0; transform: scale(1.04); filter: blur(6px); } }
+@scope (:is([data-tokens], .blko-theme)) {
 /* Lather motion kit. GENERATED from components/ui/kits/lather.ts by kits/liquid.mjs; do not edit.
    Runs only under html.blko-kit-lather (added by blko-lather-motion.js when motion is allowed). */
 /* Entry: rise a little and settle. */
-html.blko-kit-lather:root [data-reveal-group][data-shown]:not(.lv3, .lv3 *) > :not(h1, h2) { animation-name: lather-rise; }
-@keyframes lather-rise { from { opacity: 0; transform: translateY(calc(var(--blko-motion-distance, 12px) * .6)); } }
+html.blko-kit-lather:root:where(:not(:scope)) [data-reveal-group][data-shown]:not(.lv3, .lv3 *) > :not(h1, h2) { animation-name: lather-rise; }
+
 
 /* Headings: a slow fade. */
-html.blko-kit-lather:root [data-reveal-group][data-shown]:not(.lv3, .lv3 *) :is(h1, h2) { animation: lather-fade calc(var(--blko-motion-duration, 640ms) * 1.4) ease-out calc(var(--blko-motion-stagger, 80ms) + 60ms) backwards; }
-@keyframes lather-fade { from { opacity: 0; } }
+html.blko-kit-lather:root:where(:not(:scope)) [data-reveal-group][data-shown]:not(.lv3, .lv3 *) :is(h1, h2) { animation: lather-fade calc(var(--blko-motion-duration, 640ms) * 1.4) ease-out calc(var(--blko-motion-stagger, 80ms) + 60ms) backwards; }
+
 
 /* Buttons: colour only, never a move. */
-html.blko-kit-lather:root .blko-ui-button:not(.blko-ui-button--link):not(.lv3, .lv3 *) { transition: background-color .3s ease-out, color .3s ease-out, border-color .3s ease-out; }
+html.blko-kit-lather:root:where(:not(:scope)) .blko-ui-button:not(.blko-ui-button--link):not(.lv3, .lv3 *) { transition: background-color .3s ease-out, color .3s ease-out, border-color .3s ease-out; }
 
 /* Pictures: come into focus from a slight zoom. */
-html.blko-kit-lather:root [data-reveal-group][data-shown]:not(.lv3, .lv3 *) :is(img, svg[data-placeholder]) { animation: lather-focus calc(var(--blko-motion-duration, 640ms) * 1.8) cubic-bezier(.22,.61,.36,1) calc(var(--blko-motion-stagger, 80ms) * 2) backwards; }
-@keyframes lather-focus { from { opacity: 0; transform: scale(1.04); filter: blur(6px); } }
+html.blko-kit-lather:root:where(:not(:scope)) [data-reveal-group][data-shown]:not(.lv3, .lv3 *) :is(img, svg[data-placeholder]) { animation: lather-focus calc(var(--blko-motion-duration, 640ms) * 1.8) cubic-bezier(.22,.61,.36,1) calc(var(--blko-motion-stagger, 80ms) * 2) backwards; }
+
 
 /* Links: the underline thickens. */
-html.blko-kit-lather:root :is(nav, footer, p) a:not(.blko-ui-button):not(.blko-ui-arrow-link):not(:has(img, svg)):not(.lv3, .lv3 *) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-thickness .25s ease-out; }
-html.blko-kit-lather:root :is(nav, footer, p) a:not(.blko-ui-button):not(.blko-ui-arrow-link):not(:has(img, svg)):not(.lv3, .lv3 *):is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
+html.blko-kit-lather:root:where(:not(:scope)) :is(nav, footer, p) a:not(.blko-ui-button):not(.blko-ui-arrow-link):not(:has(img, svg)):not(.lv3, .lv3 *) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-thickness .25s ease-out; }
+html.blko-kit-lather:root:where(:not(:scope)) :is(nav, footer, p) a:not(.blko-ui-button):not(.blko-ui-arrow-link):not(:has(img, svg)):not(.lv3, .lv3 *):is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 
 /* First screen on load: heading fades, text rises, the picture settles. */
-html.blko-kit-lather:root :is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav)):not(.lv3, .lv3 *) :is(h1, h2) { animation: lather-fade .9s ease-out 80ms backwards; }
-html.blko-kit-lather:root :is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav)):not(.lv3, .lv3 *) :is(h1, h2) ~ p { animation: lather-rise .7s cubic-bezier(.22,.61,.36,1) 240ms backwards; }
-html.blko-kit-lather:root :is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav)):not(.lv3, .lv3 *) :is(img, svg[data-placeholder]) { animation: lather-focus 1.1s cubic-bezier(.22,.61,.36,1) 60ms backwards; }
+html.blko-kit-lather:root:where(:not(:scope)) :is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav)):not(.lv3, .lv3 *) :is(h1, h2) { animation: lather-fade .9s ease-out 80ms backwards; }
+html.blko-kit-lather:root:where(:not(:scope)) :is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav)):not(.lv3, .lv3 *) :is(h1, h2) ~ p { animation: lather-rise .7s cubic-bezier(.22,.61,.36,1) 240ms backwards; }
+html.blko-kit-lather:root:where(:not(:scope)) :is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav)):not(.lv3, .lv3 *) :is(img, svg[data-placeholder]) { animation: lather-focus 1.1s cubic-bezier(.22,.61,.36,1) 60ms backwards; }
 
 /* Tiles: settle in one after another. */
-html.blko-kit-lather:root [data-reveal-group][data-shown]:not(.lv3, .lv3 *) :is(:is(ul, ol, [class*="grid"]) > :has(img, svg[data-placeholder]), .blko-ui-product-card:not(:is(ul, ol, [class*="grid"]) > * .blko-ui-product-card)) { animation: lather-rise .6s cubic-bezier(.22,.61,.36,1) calc(var(--lather-i, 0) * 70ms + 120ms) backwards; }
+html.blko-kit-lather:root:where(:not(:scope)) [data-reveal-group][data-shown]:not(.lv3, .lv3 *) :is(:is(ul, ol, [class*="grid"]) > :has(img, svg[data-placeholder]), .blko-ui-product-card:not(:is(ul, ol, [class*="grid"]) > * .blko-ui-product-card)) { animation: lather-rise .6s cubic-bezier(.22,.61,.36,1) calc(var(--lather-i, 0) * 70ms + 120ms) backwards; }
+}

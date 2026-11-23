@@ -1,3 +1,4 @@
+/* Block copy (block-gen.py kit_for_block): acts inside Blocko blocks only; pictures never move on scroll. */
 /* Lather motion kit. GENERATED from components/ui/kits/lather.ts by kits/liquid.mjs; do not edit.
    Runs only under html.blko-kit-lather (added by blko-lather-motion.js when motion is allowed). */
 (() => {
@@ -23,7 +24,7 @@
     new MutationObserver(again).observe(document.body, { childList: true, subtree: true });
     document.addEventListener("shopify:section:load", again);
   }
-  const S = {"on":"html.blko-kit-lather:root","k":"lather","scope":":root","onClass":"blko-kit-lather","btn":".blko-ui-button:not(.blko-ui-button--link)","arrow":".blko-ui-arrow-link","arrowIcon":".blko-ui-arrow-link__icon","shown":"[data-reveal-group][data-shown]","heading":":is(h1, h2)","img":":is(img, svg[data-placeholder])","card":".blko-ui-product-card","link":":is(nav, footer, p) a:not(.blko-ui-button):not(.blko-ui-arrow-link):not(:has(img, svg))","load":":is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav))","tile":":is(:is(ul, ol, [class*=\"grid\"]) > :has(img, svg[data-placeholder]), .blko-ui-product-card:not(:is(ul, ol, [class*=\"grid\"]) > * .blko-ui-product-card))"};
+  const S = {"on":"html.blko-kit-lather:root","k":"lather","scope":":is([data-tokens], .blko-theme)","onClass":"blko-kit-lather","btn":".blko-ui-button:not(.blko-ui-button--link)","arrow":".blko-ui-arrow-link","arrowIcon":".blko-ui-arrow-link__icon","shown":"[data-reveal-group][data-shown]","heading":":is(h1, h2)","img":":is(img, svg[data-placeholder])","card":".blko-ui-product-card","link":":is(nav, footer, p) a:not(.blko-ui-button):not(.blko-ui-arrow-link):not(:has(img, svg))","load":":is([data-reveal-group], section:not(:has([data-reveal-group], section))):not([data-pending], [data-shown], [data-reveal], :has(nav))","tile":":is(:is(ul, ol, [class*=\"grid\"]) > :has(img, svg[data-placeholder]), .blko-ui-product-card:not(:is(ul, ol, [class*=\"grid\"]) > * .blko-ui-product-card))"};
   (function init(s     ) {
   const w = window                                      ;
   const key = "blkoKit_" + s.k;
