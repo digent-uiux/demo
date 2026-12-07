@@ -1,7 +1,7 @@
 # Velmae
 
 A complete Shopify Online Store 2.0 theme for a shade-first beauty brand: skin tints, concealers, cheek and lip colour and
-the prep that goes under them. Warm porcelain, sand and espresso palette, Bodoni Moda for headings, Karla for text.
+the prep that goes under them. Warm porcelain, sand and espresso palette, Libre Caslon Display for headings, Rethink Sans for text.
 
 Live preview: https://blocko.ai/themes/velmae/
 
