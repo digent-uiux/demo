@@ -58,10 +58,6 @@
     "product-media": {
       "type": "blko-vm-product-media",
       "settings": {}
-    },
-    "product-recs": {
-      "type": "blko-vm-product-recs",
-      "settings": {}
     }
   },
   "order": [
@@ -74,7 +70,6 @@
     "product-quote",
     "product-recycle",
     "product-faq",
-    "product-recs",
     "product-reviews",
     "product-recent"
   ]
