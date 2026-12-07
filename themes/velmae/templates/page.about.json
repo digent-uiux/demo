@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "about-editorial": {
+      "type": "blko-vm-about-editorial",
+      "settings": {
+        "sample_link": "",
+        "swap_link": "/policies/refund-policy",
+        "heading": "Where a shade begins",
+        "daylight": "Try a thin stripe across your jaw. Step over to a window before you choose.",
+        "undertone": "Two shades at the same depth can pull differently. Try cool, neutral and warm side by side.",
+        "finish": "A second layer belongs where you want coverage. Let freckles and texture come through everywhere else."
+      }
+    }
+  },
+  "order": [
+    "about-editorial"
+  ]
+}

@@ -1,0 +1,46 @@
+{% comment %}Function source: frequently-bought-together-15. Shared cards own variant selection and Ajax cart.{% endcomment %}
+{% if product != blank %}
+  {% assign count = 0 %}
+  {% capture cards %}
+    {% assign candidates = section.settings.products %}
+    {% assign demo = section.settings.demo %}
+    {% if candidates == blank %}{% assign candidates = collections.all.products %}{% endif %}
+    {% for item in candidates %}
+      {% if item.id != product.id and item.available %}
+        {% assign card_id = section.id | append: '-' | append: item.id %}
+        {% render 'blko-vm-product-card', product: item, id: card_id, demo: demo, compact: true %}
+        {% assign count = count | plus: 1 %}
+        {% if count == section.settings.limit %}{% break %}{% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% if count > 0 %}
+    {{ 'blko-vm-product-pairings.css' | asset_url | stylesheet_tag }}
+    {{ 'blko-vm-product-story.css' | asset_url | stylesheet_tag }}
+    <script type="module" src="{{ 'blko-vm-product-pairings.js' | asset_url }}"></script>
+    <section class="blko-vm-product-shelf blko-vm-scheme-{{ section.settings.color_scheme.id }}">
+      <div class="blko-vm-product-shelf-inner">
+        <h2 data-vm-reveal="lines">{{ section.settings.heading | escape }}</h2>
+        <div class="blko-vm-product-rail" data-vm-rail-root>
+          <div class="blko-vm-product-shelf-grid" data-vm-rail data-vm-reveal="stagger">{{ cards }}</div>
+          <button type="button" class="blko-vm-product-rail-arrow" data-vm-rail-prev aria-label="Previous products">{% render 'blko-vm-icon', name: 'chevron' %}</button>
+          <button type="button" class="blko-vm-product-rail-arrow" data-vm-rail-next aria-label="Next products">{% render 'blko-vm-icon', name: 'chevron' %}</button>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endif %}
+{% schema %}
+{
+  "name": "Product pairings",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "porcelain" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Complete the look" },
+    { "type": "product_list", "id": "products", "label": "Pairings", "limit": 8 },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 2, "max": 8, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "demo", "label": "Use approved demo photos", "default": false }
+  ],
+  "presets": [{ "name": "Product pairings" }]
+}
+{% endschema %}

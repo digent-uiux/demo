@@ -1,0 +1,109 @@
+{{ 'blko-vm-about-editorial.css' | asset_url | stylesheet_tag }}
+{{ 'blko-vm-c2-editorial.css' | asset_url | stylesheet_tag }}
+<section class="blko-vm-content blko-vm-content--about-editorial blko-vm-scheme-{{ section.settings.color_scheme.id }}">
+  <div class="blko-vm-content__wrap">
+    <div class="blko-vm-content__about-open">
+      <header class="blko-vm-content__mast">
+        <nav class="blko-vm-content__crumbs" aria-label="On this page" data-vm-reveal="up">
+          <a href="#Counter-{{ section.id }}">The counter</a>
+          <a href="#Try-{{ section.id }}">Try a shade</a>
+        </nav>
+        <h1 class="blko-vm-display" data-vm-reveal="lines">{{ section.settings.heading | escape }}</h1>
+        <p class="blko-vm-content__lede" data-vm-reveal="up">{{ section.settings.intro | escape }}</p>
+      </header>
+      <div class="blko-vm-content__media blko-vm-content__media--portrait" data-vm-reveal="image">
+        {% render 'blko-vm-media-fallback', image: section.settings.studio_image, demo: section.settings.demo, demo_asset: 'blko-vm-_lifestyle--about--natural-light-studio.webp', demo_alt: 'Makeup studio lit by a large window', demo_width: 1229, demo_height: 1536, product_index: 0, width: 1200, widths: '400, 800, 1200', sizes: '(min-width: 760px) 50vw, 100vw', eager: true, parallax: '0.55' %}
+      </div>
+    </div>
+    <div class="blko-vm-content__beats">
+      <div class="blko-vm-content__media blko-vm-content__media--land" data-vm-reveal="image">
+        {% render 'blko-vm-media-fallback', image: section.settings.lab_image, demo: section.settings.demo, demo_asset: 'blko-vm-_lifestyle--about--small-colour-lab.webp', demo_alt: 'Makeup shades arranged on a colour lab workbench', demo_width: 1536, demo_height: 864, product_index: 1, width: 1200, widths: '400, 800, 1200', sizes: '(min-width: 760px) 55vw, 100vw' %}
+      </div>
+      <div>
+        <h2 class="blko-vm-h2" id="Counter-{{ section.id }}" data-vm-reveal="up">At the counter</h2>
+        <ol data-vm-reveal="stagger">
+          <li><h3 class="blko-vm-h3">Start by the window</h3><p>{{ section.settings.daylight | escape }}</p></li>
+          <li><h3 class="blko-vm-h3">Compare undertones</h3><p>{{ section.settings.undertone | escape }}</p></li>
+          <li><h3 class="blko-vm-h3">See the finish</h3><p>{{ section.settings.finish | escape }}</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="blko-vm-content__promise blko-vm-scheme-sand" data-vm-reveal="up">
+      <div>
+        <h2 class="blko-vm-h2" id="Try-{{ section.id }}">Make room to try</h2>
+        <div class="blko-vm-content__rte">{{ section.settings.promise }}</div>
+      </div>
+      <div class="blko-vm-content__actions">
+        {% if section.settings.sample_link != blank %}<a class="blko-vm-button" href="{{ section.settings.sample_link }}">See the sample kit</a>{% endif %}
+        {% if section.settings.swap_link != blank %}<a class="blko-vm-button blko-vm-button--outline" href="{{ section.settings.swap_link }}">Read the return policy</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "About editorial",
+  "settings": [
+    { "type": "checkbox", "id": "demo", "label": "Show demo photos", "default": false, "info": "Theme demo only. Leave off on a real store: empty photo slots use your products or a placeholder." },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A better match starts at the counter"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "At the counter, the right shade often takes two bottles. The useful part is seeing what each one changes."
+    },
+    {
+      "type": "richtext",
+      "id": "promise",
+      "label": "Sample information",
+      "default": "<p>Try a little along your jaw before you commit to a full bottle.</p>"
+    },
+    {
+      "type": "url",
+      "id": "sample_link",
+      "label": "Sample kit"
+    },
+    {
+      "type": "url",
+      "id": "swap_link",
+      "label": "Return policy link"
+    },
+    {
+      "type": "image_picker",
+      "id": "studio_image",
+      "label": "Studio image"
+    },
+    {
+      "type": "image_picker",
+      "id": "lab_image",
+      "label": "Lab image"
+    },
+    {
+      "type": "text",
+      "id": "daylight",
+      "label": "Daylight tip"
+    },
+    {
+      "type": "text",
+      "id": "undertone",
+      "label": "Undertone tip"
+    },
+    {
+      "type": "text",
+      "id": "finish",
+      "label": "Finish tip"
+    }
+  ]
+}
+{% endschema %}

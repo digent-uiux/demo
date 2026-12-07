@@ -1,0 +1,24 @@
+{%- doc -%}
+  Store logo for the header, footer and password page (P0 04/12).
+  Order: the merchant's logo image; else the Wordmark text, or the store name when that is empty.
+  The bundled artwork is the theme demo store's own logo: it only shows on that store, never on a merchant store.
+  @param {string} class - Class for the image or text wordmark
+  @param {boolean} [light] - Use the light artwork on dark schemes
+{%- enddoc -%}
+{%- liquid
+  assign demo_store = false
+  if settings.logo == blank and settings.logo_text == blank and shop.name == 'Velmae'
+    assign demo_store = true
+  endif
+  assign art = 'blko-vm-logo-wordmark.png'
+  if light
+    assign art = 'blko-vm-logo-wordmark-light.png'
+  endif
+-%}
+{%- if settings.logo != blank -%}
+  {{ settings.logo | image_url: width: 640 | image_tag: class: class, alt: shop.name, width: settings.logo_width, style: 'height:auto' }}
+{%- elsif demo_store -%}
+  <img src="{{ art | asset_url }}" class="{{ class }}" width="814" height="229" alt="{{ shop.name | escape }}">
+{%- else -%}
+  <span class="{{ class }} blko-vm-logo-text">{{ settings.logo_text | default: shop.name | escape }}</span>
+{%- endif -%}

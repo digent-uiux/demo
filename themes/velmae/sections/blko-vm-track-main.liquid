@@ -1,0 +1,84 @@
+{% comment %} Functional contract: order-tracking-12. {% endcomment %}
+{{ 'blko-vm-account-programs.css' | asset_url | stylesheet_tag }}
+{{ 'blko-vm-customer-care.css' | asset_url | stylesheet_tag }}
+{% assign app_blocks = section.blocks | where: 'type', '@app' %}
+<section class="blko-vm-p7 blko-vm-care blko-vm-p7--track-main blko-vm-scheme-{{ section.settings.color_scheme.id }}">
+<div class="blko-vm-container">
+<h1 class="blko-vm-h1" data-vm-reveal="lines">Track your order</h1><p>Find your parcel, from the shipping email to the carrier’s latest update.</p>
+    {% if customer %}
+      <p>Open an order to check its shipping status or order your shade again.</p>
+      {% paginate customer.orders by 8 %}
+<div class="blko-vm-p7-orders" data-vm-reveal="stagger">
+{% for order in customer.orders %}
+  <article class="blko-vm-p7-order">
+    <div class="blko-vm-p7-order-top"><h3>Order {{ order.name | escape }}</h3><span>{{ order.created_at | date: '%B %d, %Y' }}</span></div>
+    <p>{{ order.fulfillment_status_label | escape }} / {{ order.total_net_amount | money }}</p>
+    {% if order.order_status_url != blank %}<a class="blko-vm-link" href="{{ order.order_status_url }}">View shipping status</a>{% endif %}<ul class="blko-vm-p7-lines">
+{% for item in order.line_items %}
+  {% capture shade %}{% render 'blko-vm-order-shade', item: item %}{% endcapture %}
+  <li>
+    {% if item.image %}{{ item.image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: 72, height: 80 }}{% endif %}
+    <div>
+      {% if item.url != blank %}<a class="blko-vm-link" href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}
+      {% if shade != blank %}<span class="blko-vm-p7-shade">{{ shade | escape }}</span>{% endif %}
+      <span class="blko-vm-small">Quantity {{ item.quantity }}</span>
+    </div>
+    {% if item.variant.available and item.product.requires_selling_plan == false %}
+      <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
+        <input type="hidden" name="id" value="{{ item.variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" data-added="Added" class="blko-vm-button blko-vm-button--outline">{% if shade != blank %}Reorder shade {{ shade | escape }}{% else %}Reorder{% endif %}</button>
+        <span role="status" data-cart-status data-error="Could not add this item. Try again."></span>
+      </form>
+    {% elsif item.variant and item.variant.available == false %}
+      <span class="blko-vm-small">Currently unavailable</span>
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>
+  </article>
+{% else %}<p>You have no orders yet.</p>
+{% endfor %}
+</div>
+{% if paginate.pages > 1 %}<nav aria-label="Orders pages">{{ paginate | default_pagination }}</nav>{% endif %}
+{% endpaginate %}
+    {% else %}
+      <div class="blko-vm-p7-tracking" data-vm-reveal="stagger">
+        <div><h2 class="blko-vm-h3">Track from your account</h2><p>See your order status and find the exact shade you bought.</p>
+        {% render 'blko-vm-button', label: 'Sign in', url: routes.account_login_url %}</div>
+        <div><h2 class="blko-vm-h3">Track from your email</h2><p>If you checked out as a guest, open the tracking link in your shipping confirmation email.</p></div>
+      </div>
+      {% if app_blocks.size > 0 %}<div class="blko-vm-p7-app" data-app-on>{% for block in app_blocks %}{% render block %}{% endfor %}</div>{% endif %}
+    {% endif %}
+    <div class="blko-vm-care-band" data-vm-reveal="up">
+      <h2 class="blko-vm-h2">Delivery questions</h2>
+      <details><summary>Where is my tracking number?</summary><p>Look in your shipping confirmation. If you have an account, open the order to find its status link.</p></details>
+      <details><summary>What if the carrier hasn’t scanned my parcel?</summary><p>Check the tracking link again after the carrier has received and scanned the parcel.</p></details>
+      <details><summary>What if my parcel is marked delivered?</summary><p>Check the delivery location shown by the carrier. If you still need help, have your order number ready when you contact the store.</p></details>
+      {% if pages.contact != blank %}<p><a class="blko-vm-link" href="{{ pages.contact.url }}">Contact customer care</a></p>{% endif %}
+    </div>
+</div>
+</section>
+{% schema %}
+{
+  "name": "Track your order",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "porcelain"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Track your order"
+    }
+  ]
+}
+{% endschema %}
