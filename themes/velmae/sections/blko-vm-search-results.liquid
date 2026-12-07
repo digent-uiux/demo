@@ -38,7 +38,7 @@
           {%- assign card_id = section.id | append: '-popular-' | append: forloop.index -%}
           <li class="blko-vm-collection-item" data-vm-reveal="up">
             <div class="blko-vm-collection-card">
-              {% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app %}
+              {% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app, price_line: true %}
               <a class="blko-vm-collection-quick" href="{{ item.url }}" data-vm-quick-trigger aria-label="Quick view {{ item.title | escape }}">Quick view</a>
             </div>
           </li>
@@ -113,7 +113,7 @@
                 {% case item.object_type %}
                   {% when 'product' %}
                     <div class="blko-vm-collection-card">
-                      {% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app %}
+                      {% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app, price_line: true %}
                       <a class="blko-vm-collection-quick" href="{{ item.url }}" data-vm-quick-trigger aria-label="Quick view {{ item.title | escape }}">Quick view</a>
                     </div>
                   {% when 'article', 'page' %}
