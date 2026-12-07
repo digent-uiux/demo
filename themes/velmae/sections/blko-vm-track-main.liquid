@@ -6,46 +6,87 @@
 <div class="blko-vm-container">
 <h1 class="blko-vm-h1" data-vm-reveal="lines">Track your order</h1><p>Find your parcel, from the shipping email to the carrier’s latest update.</p>
     {% if customer %}
-      <p>Open an order to check its shipping status or order your shade again.</p>
-      {% paginate customer.orders by 8 %}
-<div class="blko-vm-p7-orders" data-vm-reveal="stagger">
-{% for order in customer.orders %}
-  <article class="blko-vm-p7-order">
-    <div class="blko-vm-p7-order-top"><h3>Order {{ order.name | escape }}</h3><span>{{ order.created_at | date: '%B %d, %Y' }}</span></div>
-    <p>{{ order.fulfillment_status_label | escape }} / {{ order.total_net_amount | money }}</p>
-    {% if order.order_status_url != blank %}<a class="blko-vm-link" href="{{ order.order_status_url }}">View shipping status</a>{% endif %}<ul class="blko-vm-p7-lines">
-{% for item in order.line_items %}
-  {% capture shade %}{% render 'blko-vm-order-shade', item: item %}{% endcapture %}
-  <li>
-    {% if item.image %}{{ item.image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', width: 72, height: 80 }}{% endif %}
-    <div>
-      {% if item.url != blank %}<a class="blko-vm-link" href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}
-      {% if shade != blank %}<span class="blko-vm-p7-shade">{{ shade | escape }}</span>{% endif %}
-      <span class="blko-vm-small">Quantity {{ item.quantity }}</span>
-    </div>
-    {% if item.variant.available and item.product.requires_selling_plan == false %}
-      <form action="{{ routes.cart_add_url }}" method="post" data-vm-cart-add>
-        <input type="hidden" name="id" value="{{ item.variant.id }}">
-        <input type="hidden" name="quantity" value="1">
-        <button type="submit" data-added="Added" class="blko-vm-button blko-vm-button--outline">{% if shade != blank %}Reorder shade {{ shade | escape }}{% else %}Reorder{% endif %}</button>
-        <span role="status" data-cart-status data-error="Could not add this item. Try again."></span>
-      </form>
-    {% elsif item.variant and item.variant.available == false %}
-      <span class="blko-vm-small">Currently unavailable</span>
-    {% endif %}
-  </li>
-{% endfor %}
-</ul>
-  </article>
-{% else %}<p>You have no orders yet.</p>
-{% endfor %}
-</div>
-{% if paginate.pages > 1 %}<nav aria-label="Orders pages">{{ paginate | default_pagination }}</nav>{% endif %}
-{% endpaginate %}
+      <div class="blko-vm-track-me" data-vm-reveal="up">
+        <h2 class="blko-vm-h3">{% if customer.first_name != blank %}Hi {{ customer.first_name | escape }}{% else %}Your orders{% endif %}</h2>
+        <p class="blko-vm-track-me__links"><a class="blko-vm-link" href="{{ routes.account_url }}">All orders</a><a class="blko-vm-link" href="{{ routes.account_logout_url }}">Log out</a></p>
+      </div>
+      {%- comment -%}
+        Steps come from Shopify: Ordered always, Shipped once any item is fulfilled.
+        Liquid has no carrier delivery status, so Out for delivery and Delivered light up only when the
+        order metafield custom.delivery_status is "out_for_delivery" or "delivered" (set by a tracking app or Flow).
+      {%- endcomment -%}
+      {% if customer.orders.size > 0 %}
+        <ol class="blko-vm-track-orders" data-vm-reveal="stagger">
+          {% for order in customer.orders limit: 4 %}
+            {%- liquid
+              assign step = 1
+              if order.fulfillment_status == 'fulfilled' or order.fulfillment_status == 'partial'
+                assign step = 2
+              endif
+              assign delivery = order.metafields.custom.delivery_status.value | default: order.metafields.custom.delivery_status | append: '' | downcase
+              if step == 2 and delivery == 'out_for_delivery'
+                assign step = 3
+              elsif step == 2 and delivery == 'delivered'
+                assign step = 4
+              endif
+              assign track_url = ''
+              assign track_company = ''
+              assign track_number = ''
+              for item in order.line_items
+                if track_url == blank and item.fulfillment.tracking_url != blank
+                  assign track_url = item.fulfillment.tracking_url
+                  assign track_company = item.fulfillment.tracking_company
+                  assign track_number = item.fulfillment.tracking_number
+                endif
+              endfor
+              assign shipped_label = 'Shipped'
+              if order.fulfillment_status == 'partial'
+                assign shipped_label = 'Part shipped'
+              endif
+            -%}
+            <li class="blko-vm-track-order">
+              <div class="blko-vm-track-order__head">
+                <h3>Order {{ order.name | escape }}</h3>
+                <span class="blko-vm-small">{{ order.created_at | date: '%B %-d, %Y' }}</span>
+              </div>
+              <ul class="blko-vm-track-order__items" aria-label="Items">
+                {% for item in order.line_items limit: 4 %}
+                  <li>{% if item.image %}{{ item.image | image_url: width: 144 | image_tag: alt: item.title, loading: 'lazy', width: 56, height: 64 }}{% else %}{{ 'product-1' | placeholder_svg_tag }}<span class="blko-vm-visually-hidden">{{ item.title | escape }}</span>{% endif %}</li>
+                {% endfor %}
+                {% if order.line_items.size > 4 %}<li class="blko-vm-track-order__more">+{{ order.line_items.size | minus: 4 }}</li>{% endif %}
+              </ul>
+              {% if order.cancelled %}
+                <p class="blko-vm-track-order__state">Cancelled</p>
+              {% else %}
+                <ol class="blko-vm-track-steps" aria-label="Delivery progress">
+                  <li class="is-done"{% if step == 1 %} aria-current="step"{% endif %}>Ordered</li>
+                  <li{% if step >= 2 %} class="is-done"{% endif %}{% if step == 2 %} aria-current="step"{% endif %}>{{ shipped_label }}</li>
+                  <li{% if step >= 3 %} class="is-done"{% endif %}{% if step == 3 %} aria-current="step"{% endif %}>Out for delivery</li>
+                  <li{% if step >= 4 %} class="is-done"{% endif %}{% if step == 4 %} aria-current="step"{% endif %}>Delivered</li>
+                </ol>
+              {% endif %}
+              <div class="blko-vm-track-order__actions">
+                {% if track_url != blank and order.cancelled != true %}
+                  <a class="blko-vm-button" href="{{ track_url }}" target="_blank" rel="noopener">Track parcel</a>
+                  {% if track_company != blank or track_number != blank %}<span class="blko-vm-small">{{ track_company | escape }} {{ track_number | escape }}</span>{% endif %}
+                  <a class="blko-vm-link" href="{{ order.customer_url }}">View order</a>
+                {% else %}
+                  {% render 'blko-vm-button', label: 'View order', url: order.customer_url, outline: true %}
+                {% endif %}
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <div class="blko-vm-track-empty" data-vm-reveal="up">
+          <p>No orders yet.</p>
+          {% render 'blko-vm-button', label: 'Shop all', url: routes.all_products_collection_url %}
+        </div>
+      {% endif %}
     {% else %}
       <div class="blko-vm-p7-tracking" data-vm-reveal="stagger">
         <div><h2 class="blko-vm-h3">Track from your account</h2><p>See your order status and find the exact shade you bought.</p>
-        {% render 'blko-vm-button', label: 'Sign in', url: routes.account_login_url %}</div>
+        <div class="blko-vm-p7-tracking__action">{% render 'blko-vm-button', label: 'Sign in', url: routes.account_login_url %}</div></div>
         <div><h2 class="blko-vm-h3">Track from your email</h2><p>If you checked out as a guest, open the tracking link in your shipping confirmation email.</p></div>
       </div>
       {% if app_blocks.size > 0 %}<div class="blko-vm-p7-app" data-app-on>{% for block in app_blocks %}{% render block %}{% endfor %}</div>{% endif %}
