@@ -22,7 +22,7 @@
       {% if shop.customer_accounts_enabled %}
         <a class="blko-vm-header-desktop" href="{{ routes.account_url }}" aria-label="Account">{% render 'blko-vm-icon', name: 'account' %}</a>
       {% endif %}
-      {% if saved != blank %}<a class="blko-vm-header-desktop" href="{{ saved }}" aria-label="Saved shades">{% render 'blko-vm-icon', name: 'heart' %}</a>{% endif %}
+      {% if saved != blank %}<a class="blko-vm-header-desktop" href="{{ saved }}" aria-label="Saved shades" data-wish-count-label="Saved shades, # items">{% render 'blko-vm-icon', name: 'heart' %}<span class="blko-vm-header-count" data-wish-count aria-hidden="true" hidden></span></a>{% endif %}
       <a href="{{ routes.cart_url }}" data-cart-open data-cart-count-label="Bag, # items" aria-label="Bag, {{ cart.item_count }} items"{% if request.page_type == 'cart' %} aria-current="page"{% endif %}>
         {% render 'blko-vm-icon', name: 'bag' %}<span class="blko-vm-header-count" data-cart-count aria-hidden="true">{{ cart.item_count }}</span>
       </a>

@@ -376,6 +376,24 @@ function savedShade({ list, variants }, handle, variantId) {
   return list.includes(handle) && (!variantId || !Array.isArray(ids) || ids.length === 0 || ids.map(String).includes(variantId));
 }
 
+// Header heart count (WISH-BUG 07/12): one per card on the Saved shades page, i.e. each saved shade, or the product
+// when no shade was saved. Follows saves here, in other tabs and the page's own clean-up of removed products.
+function paintWishCount() {
+  const { list, variants } = readWishlist();
+  const count = list.reduce((sum, handle) => sum + Math.max(1, Array.isArray(variants[handle]) ? variants[handle].length : 0), 0);
+  for (const badge of document.querySelectorAll('[data-wish-count]')) {
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+    const link = badge.closest('a');
+    const label = link?.dataset.wishCountLabel;
+    if (label) link.setAttribute('aria-label', count ? label.replace('#', count) : label.replace(/,.*$/, ''));
+  }
+}
+document.addEventListener('blko:wishlist', paintWishCount);
+window.addEventListener('storage', paintWishCount);
+document.addEventListener('shopify:section:load', paintWishCount);
+paintWishCount();
+
 define('blko-vm-wish-heart', class extends HTMLElement {
   static observedAttributes = ['data-variant'];
   #listeners;
