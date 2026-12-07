@@ -20,8 +20,8 @@
       "type": "blko-ingredients-10",
       "settings": {}
     },
-    "ugc-gallery-23": {
-      "type": "blko-ugc-gallery-23",
+    "gallery-11": {
+      "type": "blko-gallery-11",
       "settings": {}
     },
     "process-steps-07": {
@@ -32,12 +32,16 @@
       "type": "blko-product-qa-08",
       "settings": {}
     },
-    "reviews-57": {
-      "type": "blko-reviews-57",
+    "ugc-gallery-23": {
+      "type": "blko-ugc-gallery-23",
       "settings": {}
     },
-    "recommendations-75": {
-      "type": "blko-recommendations-75",
+    "recommendations-76": {
+      "type": "blko-recommendations-76",
+      "settings": {}
+    },
+    "reviews-57": {
+      "type": "blko-reviews-57",
       "settings": {}
     }
   },
@@ -46,10 +50,11 @@
     "clinical-results-04",
     "before-after-14",
     "ingredients-10",
-    "ugc-gallery-23",
+    "gallery-11",
     "process-steps-07",
     "product-qa-08",
-    "reviews-57",
-    "recommendations-75"
+    "ugc-gallery-23",
+    "recommendations-76",
+    "reviews-57"
   ]
 }

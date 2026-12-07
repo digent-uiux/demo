@@ -215,8 +215,13 @@ html.vm-motion .bfeaturedproducts62.bfeaturedproducts62 [data-vm-progress] > *{s
 .bfeaturedproducts62.bfeaturedproducts62 .blko-vm-card .blko-vm-card-form > :is(blko-vm-shades, [data-card-shade-preview]){order: 4; min-height: var(--blko-vm-card-meta); max-height: var(--blko-vm-card-meta); overflow: clip; overflow-clip-margin: 4px;}
 .bfeaturedproducts62.bfeaturedproducts62 .blko-vm-card .blko-vm-card-form > :is([data-select-shade], [data-card-add], [data-cart-status]){order: 5;}
 .bfeaturedproducts62.bfeaturedproducts62 .blko-vm-card :is(.blko-vm-card > .blko-vm-button, [data-select-shade], [data-card-add]){padding-block: 10px;}
-.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text{display: block; width: auto; max-width: 60vw; font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1; letter-spacing: -0.01em; color: currentColor; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-@media (max-width: 749px){.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text{font-size: 22px;}}
+.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text{display: block; width: auto; max-width: min(60vw, 420px); font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: currentColor; white-space: normal; text-wrap: balance; overflow-wrap: break-word;}
+.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text--long{font-size: 24px;}
+.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text--xlong{font-size: 20px;}
+@media (max-width: 749px){.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text{font-size: 22px;}
+.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text--long{font-size: 19px;}
+.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-text--xlong{font-size: 16px;}}
+.bfeaturedproducts62.bfeaturedproducts62 .blko-vm-logo-img{width: var(--blko-vm-logo-w, 140px); max-width: 100%; height: auto;}
 .bfeaturedproducts62.bfeaturedproducts62 .blko-vm-media-placeholder{display: block; width: 100%; height: 100%; background: var(--color-card); fill: var(--blko-color-text-muted);}
 /* section */
 .bfeaturedproducts62.bfeaturedproducts62 .blko-vm-home-bestsellers{display: block; padding-block: var(--blko-vm-home-pad); --blko-vm-home-pad: clamp(24px, 2.5vw, 40px); --blko-vm-own-gutter: clamp(16px, 1.7vw, 24px); --blko-color-accent: var(--blko-color-text); --vm-ease: cubic-bezier(.2,.7,.2,1);}

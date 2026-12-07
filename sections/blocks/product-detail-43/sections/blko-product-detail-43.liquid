@@ -410,6 +410,37 @@
           >{% endif -%}
           {% if details.ingredients.value != blank %}<details><summary>{{ 'blko.product_detail_43.ingredients' | t }}</summary>{{ details.ingredients | metafield_tag }}</details>{% endif -%}
           {% if details.how_to_use.value != blank %}<details><summary>{{ 'blko.product_detail_43.how_to_use' | t }}</summary>{{ details.how_to_use | metafield_tag }}</details>{% endif -%}
+          {%- comment -%} Product details and policies from what Shopify holds; each row hides when its source is blank (theme P7 07/12). {%- endcomment -%}
+          {%- liquid
+            assign show_vendor = false
+            if product.vendor != blank and product.vendor != shop.name
+              assign show_vendor = true
+            endif
+            assign any_sku = false
+            for variant in product.variants
+              if variant.sku != blank
+                assign any_sku = true
+                break
+              endif
+            endfor
+          -%}
+          {% if show_vendor or product.type != blank or any_sku -%}
+            <details><summary>{{ 'blko.product_detail_43.product_details' | t }}</summary
+              ><dl class="blko-vm-product-facts"
+                >{% if show_vendor %}<div><dt>{{ 'blko.product_detail_43.brand' | t }}</dt><dd>{{ product.vendor | link_to_vendor }}</dd></div>{% endif -%}
+                {% if product.type != blank %}<div><dt>{{ 'blko.product_detail_43.type' | t }}</dt><dd>{{ product.type | link_to_type }}</dd></div>{% endif -%}
+                {% if any_sku %}<div data-vm-sku-row{% if selected.sku == blank %} hidden{% endif %}><dt>{{ 'blko.product_detail_43.sku' | t }}</dt><dd data-vm-sku>{{ selected.sku | escape }}</dd></div>{% endif -%}
+              </dl
+            ></details
+          >{% endif -%}
+          {% if shop.shipping_policy.body != blank or shop.refund_policy.body != blank -%}
+            <details><summary>{{ 'blko.product_detail_43.shipping_returns' | t }}</summary
+              ><div class="blko-vm-product-policies"
+                >{% if shop.shipping_policy.body != blank %}<p><strong>{{ 'blko.product_detail_43.shipping' | t }}</strong> {{ shop.shipping_policy.body | strip_html | truncatewords: 32 }} <a href="{{ shop.shipping_policy.url }}">{{ 'blko.product_detail_43.shipping_policy' | t }}</a></p>{% endif -%}
+                {% if shop.refund_policy.body != blank %}<p><strong>{{ 'blko.product_detail_43.returns' | t }}</strong> {{ shop.refund_policy.body | strip_html | truncatewords: 32 }} <a href="{{ shop.refund_policy.url }}">{{ 'blko.product_detail_43.return_policy' | t }}</a></p>{% endif -%}
+              </div
+            ></details
+          >{% endif -%}
         </div
 
         ><script type="application/json" data-vm-variants>
@@ -431,6 +462,7 @@
                 "title": {{ variant.title | json }},
                 "shade": {{ variant.option1 | json }},
                 "available": {{ variant.available | json }},
+                "sku": {{ variant.sku | default: "" | json }},
                 "image": {{ image | strip | json }},
                 "skin": {{ variant_skin_url | strip | json }},
                 "swatches": {% if variant_swatches != blank %}{{ variant_swatches | image_url: width: 1200 | json }}{% else %}{{ swatch_url | json }}{% endif %},

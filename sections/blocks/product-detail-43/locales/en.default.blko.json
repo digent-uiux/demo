@@ -156,7 +156,16 @@
       "edit": "Edit",
       "images": "{{ title }} images",
       "close_images": "Close images",
-      "show_image": "Show image {{ index }} of {{ count }}"
+      "show_image": "Show image {{ index }} of {{ count }}",
+      "product_details": "Product details",
+      "brand": "Brand",
+      "type": "Type",
+      "sku": "SKU",
+      "shipping_returns": "Shipping and returns",
+      "shipping": "Shipping.",
+      "shipping_policy": "Shipping policy",
+      "returns": "Returns.",
+      "return_policy": "Return policy"
     }
   }
 }

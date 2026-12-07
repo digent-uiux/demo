@@ -1,6 +1,6 @@
 # Product 08 - Velmae store
 
-The Blocko page `product-08` (theme **Velmae**) as a Shopify OS 2.0 page: the product page: gallery and shade picker with Add to bag, the results in numbers, before and after, what is in it, the tint worn by real skin tones, the refill and recycle steps, questions, reviews, then recently viewed.
+The Blocko page `product-08` (theme **Velmae**) as a Shopify OS 2.0 page: the product page: gallery and shade picker with Add to bag, the results in numbers, before and after, what is in it, a row of the product's own photos, the refill and recycle steps, questions, the tint worn by real skin tones, products you may also like, then reviews.
 
 Built from the Velmae library blocks (each one also lives on its own in `liquid/blocks/<id>/` with its README and
 settings table). Every block carries the Velmae look (colours, fonts, corners) in its own CSS, so the page needs no
@@ -15,11 +15,12 @@ theme section and runs in any OS 2.0 theme.
 | `product.product-08.json` | `blko-clinical-results-04` | Clinical results 04 - Plain claims |
 | `product.product-08.json` | `blko-before-after-14` | Before after 14 - Product slider |
 | `product.product-08.json` | `blko-ingredients-10` | Ingredients 10 - Ingredients and use |
-| `product.product-08.json` | `blko-ugc-gallery-23` | UGC gallery 23 - Worn on skin |
+| `product.product-08.json` | `blko-gallery-11` | Gallery 11 - Product photo row |
 | `product.product-08.json` | `blko-process-steps-07` | Process steps 07 - Recycle steps |
 | `product.product-08.json` | `blko-product-qa-08` | Product Q&A 08 - Product questions |
+| `product.product-08.json` | `blko-ugc-gallery-23` | UGC gallery 23 - Worn on skin |
+| `product.product-08.json` | `blko-recommendations-76` | Recommendations 76 - You may also like |
 | `product.product-08.json` | `blko-reviews-57` | Reviews 57 - Shade reviews |
-| `product.product-08.json` | `blko-recommendations-75` | Recommendations 75 - Recently viewed |
 | footer group | `blko-footer-32` | Footer 32 - Shade advice |
 
 ## Files

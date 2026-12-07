@@ -215,8 +215,13 @@ html.vm-motion .brecommendations75.brecommendations75 [data-vm-progress] > *{sca
 .brecommendations75.brecommendations75 .blko-vm-card .blko-vm-card-form > :is(blko-vm-shades, [data-card-shade-preview]){order: 4; min-height: var(--blko-vm-card-meta); max-height: var(--blko-vm-card-meta); overflow: clip; overflow-clip-margin: 4px;}
 .brecommendations75.brecommendations75 .blko-vm-card .blko-vm-card-form > :is([data-select-shade], [data-card-add], [data-cart-status]){order: 5;}
 .brecommendations75.brecommendations75 .blko-vm-card :is(.blko-vm-card > .blko-vm-button, [data-select-shade], [data-card-add]){padding-block: 10px;}
-.brecommendations75.brecommendations75 .blko-vm-logo-text{display: block; width: auto; max-width: 60vw; font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1; letter-spacing: -0.01em; color: currentColor; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-@media (max-width: 749px){.brecommendations75.brecommendations75 .blko-vm-logo-text{font-size: 22px;}}
+.brecommendations75.brecommendations75 .blko-vm-logo-text{display: block; width: auto; max-width: min(60vw, 420px); font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: currentColor; white-space: normal; text-wrap: balance; overflow-wrap: break-word;}
+.brecommendations75.brecommendations75 .blko-vm-logo-text--long{font-size: 24px;}
+.brecommendations75.brecommendations75 .blko-vm-logo-text--xlong{font-size: 20px;}
+@media (max-width: 749px){.brecommendations75.brecommendations75 .blko-vm-logo-text{font-size: 22px;}
+.brecommendations75.brecommendations75 .blko-vm-logo-text--long{font-size: 19px;}
+.brecommendations75.brecommendations75 .blko-vm-logo-text--xlong{font-size: 16px;}}
+.brecommendations75.brecommendations75 .blko-vm-logo-img{width: var(--blko-vm-logo-w, 140px); max-width: 100%; height: auto;}
 .brecommendations75.brecommendations75 .blko-vm-media-placeholder{display: block; width: 100%; height: 100%; background: var(--color-card); fill: var(--blko-color-text-muted);}
 /* section */
 .brecommendations75.brecommendations75 .blko-vm-product-shelf{display:block; background:var(--color-background); color:var(--blko-color-text);}

@@ -215,8 +215,13 @@ html.vm-motion .bproductdetail43.bproductdetail43 [data-vm-progress] > *{scale: 
 .bproductdetail43.bproductdetail43 .blko-vm-card .blko-vm-card-form > :is(blko-vm-shades, [data-card-shade-preview]){order: 4; min-height: var(--blko-vm-card-meta); max-height: var(--blko-vm-card-meta); overflow: clip; overflow-clip-margin: 4px;}
 .bproductdetail43.bproductdetail43 .blko-vm-card .blko-vm-card-form > :is([data-select-shade], [data-card-add], [data-cart-status]){order: 5;}
 .bproductdetail43.bproductdetail43 .blko-vm-card :is(.blko-vm-card > .blko-vm-button, [data-select-shade], [data-card-add]){padding-block: 10px;}
-.bproductdetail43.bproductdetail43 .blko-vm-logo-text{display: block; width: auto; max-width: 60vw; font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1; letter-spacing: -0.01em; color: currentColor; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-@media (max-width: 749px){.bproductdetail43.bproductdetail43 .blko-vm-logo-text{font-size: 22px;}}
+.bproductdetail43.bproductdetail43 .blko-vm-logo-text{display: block; width: auto; max-width: min(60vw, 420px); font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: currentColor; white-space: normal; text-wrap: balance; overflow-wrap: break-word;}
+.bproductdetail43.bproductdetail43 .blko-vm-logo-text--long{font-size: 24px;}
+.bproductdetail43.bproductdetail43 .blko-vm-logo-text--xlong{font-size: 20px;}
+@media (max-width: 749px){.bproductdetail43.bproductdetail43 .blko-vm-logo-text{font-size: 22px;}
+.bproductdetail43.bproductdetail43 .blko-vm-logo-text--long{font-size: 19px;}
+.bproductdetail43.bproductdetail43 .blko-vm-logo-text--xlong{font-size: 16px;}}
+.bproductdetail43.bproductdetail43 .blko-vm-logo-img{width: var(--blko-vm-logo-w, 140px); max-width: 100%; height: auto;}
 .bproductdetail43.bproductdetail43 .blko-vm-media-placeholder{display: block; width: 100%; height: 100%; background: var(--color-card); fill: var(--blko-color-text-muted);}
 /* section */
 .bproductdetail43.bproductdetail43 .blko-vm-product{display:block;}
@@ -410,3 +415,13 @@ html.vm-motion .bproductdetail43.bproductdetail43 [data-vm-progress] > *{scale: 
 .bproductdetail43.bproductdetail43 .blko-vm-product-image--placeholder svg{display: block; width: 100%; height: 100%; fill: var(--blko-color-text-muted); opacity: .6;}
 .bproductdetail43.bproductdetail43 .blko-vm-product-rating a.blko-vm-rating .blko-vm-rating-count{text-decoration:none;}
 .bproductdetail43.bproductdetail43 .blko-vm-product-finder:hover,.bproductdetail43.bproductdetail43 .blko-vm-product-finder:focus-visible,.bproductdetail43.bproductdetail43 .blko-vm-product-points-links a:hover,.bproductdetail43.bproductdetail43 .blko-vm-product-points-links a:focus-visible,.bproductdetail43.bproductdetail43 .blko-vm-product-trust a:hover,.bproductdetail43.bproductdetail43 .blko-vm-product-trust a:focus-visible,.bproductdetail43.bproductdetail43 .blko-vm-product-sticky-shade a:hover,.bproductdetail43.bproductdetail43 .blko-vm-product-sticky-shade a:focus-visible,.bproductdetail43.bproductdetail43 .blko-vm-product-offer:hover .blko-vm-product-offer-cta,.bproductdetail43.bproductdetail43 .blko-vm-product-offer:focus-visible .blko-vm-product-offer-cta,.bproductdetail43.bproductdetail43 .blko-vm-product-rating a.blko-vm-rating:hover .blko-vm-rating-count,.bproductdetail43.bproductdetail43 .blko-vm-product-rating a.blko-vm-rating:focus-visible .blko-vm-rating-count{text-decoration:underline; text-decoration-thickness:1px;}
+/* Product details and policies rows (theme P7 07/12). */
+.bproductdetail43.bproductdetail43 .blko-vm-product-facts{display:grid; gap:8px; margin:0 0 16px; }
+.bproductdetail43.bproductdetail43 .blko-vm-product-facts > div{display:grid; grid-template-columns:7em minmax(0,1fr); gap:12px; }
+.bproductdetail43.bproductdetail43 .blko-vm-product-facts > div[hidden]{display:none; }
+.bproductdetail43.bproductdetail43 .blko-vm-product-facts dt{color:var(--blko-color-text); }
+.bproductdetail43.bproductdetail43 .blko-vm-product-facts dd{margin:0; }
+.bproductdetail43.bproductdetail43 .blko-vm-product-facts a,.bproductdetail43.bproductdetail43 .blko-vm-product-policies a{color:inherit; text-underline-offset:3px; }
+.bproductdetail43.bproductdetail43 .blko-vm-product-policies{display:grid; gap:12px; }
+.bproductdetail43.bproductdetail43 .blko-vm-product-policies p{margin:0; }
+.bproductdetail43.bproductdetail43 .blko-vm-product-policies strong{color:var(--blko-color-text); font-weight:500; }

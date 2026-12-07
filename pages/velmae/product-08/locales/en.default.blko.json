@@ -165,7 +165,16 @@
       "edit": "Edit",
       "images": "{{ title }} images",
       "close_images": "Close images",
-      "show_image": "Show image {{ index }} of {{ count }}"
+      "show_image": "Show image {{ index }} of {{ count }}",
+      "product_details": "Product details",
+      "brand": "Brand",
+      "type": "Type",
+      "sku": "SKU",
+      "shipping_returns": "Shipping and returns",
+      "shipping": "Shipping.",
+      "shipping_policy": "Shipping policy",
+      "returns": "Returns.",
+      "return_policy": "Return policy"
     },
     "clinical_results_04": {
       "sold_out": "sold out",
@@ -181,8 +190,8 @@
       "counter_tip": "From the counter",
       "editor_hint": "Fill the product metafields custom.ingredients or custom.how_to_use, or add ingredient or step blocks, to show this section."
     },
-    "ugc_gallery_23": {
-      "editor_hint": "Add photo blocks (with the shade worn) for this product or every product, or a photo app block, to show this gallery."
+    "gallery_11": {
+      "photos": "{{ title }} photos"
     },
     "process_steps_07": {
       "editor_hint": "Add step blocks for this product (or every product) to show the recycling steps."
@@ -193,6 +202,13 @@
       "help": "Can’t find your answer?",
       "contact": "Contact us",
       "editor_hint": "Add question blocks for this product (or every product), or fill the product metafield custom.faq, to show the questions."
+    },
+    "ugc_gallery_23": {
+      "editor_hint": "Add photo blocks (with the shade worn) for this product or every product, or a photo app block, to show this gallery."
+    },
+    "recommendations_76": {
+      "previous": "Previous products",
+      "next": "Next products"
     },
     "reviews_57": {
       "count_one": "1 review",
@@ -223,11 +239,6 @@
       "next_photo": "Next photo",
       "close": "Close",
       "empty_heading": "No reviews yet"
-    },
-    "recommendations_75": {
-      "previous": "Previous viewed products",
-      "next": "Next viewed products",
-      "editor_hint": "Recently viewed fills in for shoppers once they have looked at other products; it stays hidden until then."
     },
     "footer_32": {
       "columns": "Shop,Help,About,Programs",

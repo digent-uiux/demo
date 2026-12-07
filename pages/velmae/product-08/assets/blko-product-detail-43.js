@@ -871,6 +871,8 @@ if (!customElements.get('blko-vm-product')) {
       this.updateImage('[data-vm-skin-image]', variant.skin, this.dataset.title + ' on skin');
       this.updateImage('[data-vm-swatch-image]', variant.swatches, this.dataset.title + ' shade range');
       this.querySelector('[data-vm-stock]').textContent = variant.available ? (this.dataset.tInStock || 'In stock') : (this.dataset.tSoldOut || 'Sold out');
+      const sku = this.querySelector('[data-vm-sku]');
+      if (sku) { sku.textContent = variant.sku || ''; sku.parentElement.hidden = !variant.sku; }
       const dot = this.querySelector('.blko-vm-product-dot');
       if (dot) dot.dataset.available = String(variant.available);
       const dispatch = this.querySelector('[data-vm-dispatch]');

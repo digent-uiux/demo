@@ -215,8 +215,13 @@ html.vm-motion .bbackinstock09.bbackinstock09 [data-vm-progress] > *{scale: 1 1;
 .bbackinstock09.bbackinstock09 .blko-vm-card .blko-vm-card-form > :is(blko-vm-shades, [data-card-shade-preview]){order: 4; min-height: var(--blko-vm-card-meta); max-height: var(--blko-vm-card-meta); overflow: clip; overflow-clip-margin: 4px;}
 .bbackinstock09.bbackinstock09 .blko-vm-card .blko-vm-card-form > :is([data-select-shade], [data-card-add], [data-cart-status]){order: 5;}
 .bbackinstock09.bbackinstock09 .blko-vm-card :is(.blko-vm-card > .blko-vm-button, [data-select-shade], [data-card-add]){padding-block: 10px;}
-.bbackinstock09.bbackinstock09 .blko-vm-logo-text{display: block; width: auto; max-width: 60vw; font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1; letter-spacing: -0.01em; color: currentColor; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-@media (max-width: 749px){.bbackinstock09.bbackinstock09 .blko-vm-logo-text{font-size: 22px;}}
+.bbackinstock09.bbackinstock09 .blko-vm-logo-text{display: block; width: auto; max-width: min(60vw, 420px); font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: currentColor; white-space: normal; text-wrap: balance; overflow-wrap: break-word;}
+.bbackinstock09.bbackinstock09 .blko-vm-logo-text--long{font-size: 24px;}
+.bbackinstock09.bbackinstock09 .blko-vm-logo-text--xlong{font-size: 20px;}
+@media (max-width: 749px){.bbackinstock09.bbackinstock09 .blko-vm-logo-text{font-size: 22px;}
+.bbackinstock09.bbackinstock09 .blko-vm-logo-text--long{font-size: 19px;}
+.bbackinstock09.bbackinstock09 .blko-vm-logo-text--xlong{font-size: 16px;}}
+.bbackinstock09.bbackinstock09 .blko-vm-logo-img{width: var(--blko-vm-logo-w, 140px); max-width: 100%; height: auto;}
 .bbackinstock09.bbackinstock09 .blko-vm-media-placeholder{display: block; width: 100%; height: 100%; background: var(--color-card); fill: var(--blko-color-text-muted);}
 /* section */
 .bbackinstock09.bbackinstock09 .blko-vm-notify > dialog{position: fixed; box-sizing: border-box; inset: auto 0 0 auto; margin: 0; width: min(100%, 512px); max-width: 100%; max-height: 90dvh; padding: clamp(20px, 4vw, 44px); border: 1px solid var(--blko-color-border); background: var(--blko-color-bg); color: var(--blko-color-text);}
