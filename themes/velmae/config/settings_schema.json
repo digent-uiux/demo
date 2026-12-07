@@ -13,8 +13,8 @@
       {
         "type": "text",
         "id": "logo_text",
-        "label": "Wordmark",
-        "info": "Shown when no logo image is set. Empty uses the store name."
+        "label": "Brand name",
+        "info": "Shown as the wordmark when no logo image is set, and used in the copyright line and page titles. Empty uses the store name."
       },
       {
         "type": "image_picker",

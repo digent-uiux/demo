@@ -7,9 +7,10 @@
     assign use_demo = true
   endif
   assign link = section.settings.link | default: routes.all_products_collection_url
-  # No photo on a live store: a calm text panel, not the Shopify placeholder drawing (kept in the editor as a cue).
+  # No photo (and no demo art): a compact text panel, in the editor too, so the editor shows what the store will show
+  # (P2B HERO 07/12: the editor-only placeholder kept the full photo height and read as an empty beige block).
   assign text_only = false
-  if desktop == blank and use_demo == false and request.design_mode == false
+  if desktop == blank and use_demo == false
     assign text_only = true
   endif
 %}
@@ -21,11 +22,9 @@
         {% if use_demo %}
           <source media="(max-width: 749px)" srcset="{{ 'blko-vm-_lifestyle--home--campaign-sets-mobile.webp' | asset_url }}">
           <img class="blko-vm-home-hero-photo" src="{{ 'blko-vm-_lifestyle--home--campaign-sets.webp' | asset_url }}" width="2400" height="1350" alt="{{ section.settings.image_alt | escape }}" fetchpriority="high">
-        {% elsif desktop != blank %}
+        {% else %}
           {% if section.settings.image_mobile != blank %}<source media="(max-width: 749px)" srcset="{{ mobile | image_url: width: 900 }} 900w, {{ mobile | image_url: width: 1300 }} 1300w" sizes="100vw">{% endif %}
           {{ desktop | image_url: width: 2400 | image_tag: class: 'blko-vm-home-hero-photo', widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', fetchpriority: 'high', alt: section.settings.image_alt }}
-        {% else %}
-          {{ 'lifestyle-1' | placeholder_svg_tag: 'blko-vm-home-hero-photo blko-vm-home-hero-placeholder' }}
         {% endif %}
       </picture>
     </div>

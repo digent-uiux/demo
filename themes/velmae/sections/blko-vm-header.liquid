@@ -14,7 +14,7 @@
   <div class="blko-vm-container blko-vm-header-top">
     {%- comment -%} Left column kept empty so the logo stays centred (user 07/12: no Offers link in the header; the offers panel opens from the announcement bar). {%- endcomment -%}
     <div class="blko-vm-header-start"></div>
-    <a class="blko-vm-header-brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+    <a class="blko-vm-header-brand" href="{{ routes.root_url }}" aria-label="{{ settings.logo_text | default: shop.name | escape }} home">
       {% render 'blko-vm-logo', class: 'blko-vm-header-logo', light: logo_light %}
     </a>
     <div class="blko-vm-header-tools">

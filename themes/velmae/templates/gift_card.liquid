@@ -13,7 +13,7 @@
       {%- elsif shop.name == 'Velmae' -%}
         {{ 'blko-vm-_lifestyle--programs--gift-card.webp' | asset_url | image_tag: alt: '', loading: 'eager', data-vm-demo-art: '' }}
       {%- else -%}
-        <div class="blko-vm-p7-gift-face-text"><span>{{ shop.name | escape }}</span><span>Gift card</span></div>
+        <div class="blko-vm-p7-gift-face-text"><span>{{ settings.logo_text | default: shop.name | escape }}</span><span>Gift card</span></div>
       {%- endif -%}
     </div>
     <div class="blko-vm-p7-gift-copy">

@@ -93,7 +93,7 @@
     </div>
 
     <div class="blko-vm-footer-base">
-      <small class="blko-vm-footer-copy">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+      <small class="blko-vm-footer-copy">© {{ 'now' | date: '%Y' }} {{ settings.logo_text | default: shop.name | escape }}</small>
       <nav class="blko-vm-footer-legal" aria-label="Store policies">
         <ul role="list">
           {% for policy in shop.policies %}{% if policy != blank %}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{% endif %}{% endfor %}

@@ -50,7 +50,15 @@ html.vm-motion .blko-vm-home-hero-photo { animation: blko-vm-hero-settle 1800ms 
 @media (prefers-reduced-motion: reduce) {
   html.vm-motion :is(.blko-vm-home-hero [data-hero-rise], .blko-vm-home-hero-photo) { animation: none; }
 }
-.blko-vm-home-hero-placeholder { background: var(--color-bg-alt); fill: color-mix(in srgb, var(--color-text) 18%, transparent); }
-/* DIGENT 07/12: no photo on a live store, text panel only. */
-.blko-vm-home-hero--text .blko-vm-home-hero-frame { min-height: clamp(280px, 26vw, 420px); }
-@media (max-width: 749px) { .blko-vm-home-hero--text .blko-vm-home-hero-frame { min-height: 260px; } }
+/* DIGENT 07/12, P2B HERO 07/12: no photo on a live store. A compact text panel: height follows the copy plus generous
+   padding, never the photo hero's height. */
+.blko-vm-home-hero--text .blko-vm-home-hero-frame { min-height: 0; }
+.blko-vm-home-hero--text .blko-vm-home-hero-copy {
+  max-width: min(720px, 100%); gap: 20px;
+  padding: clamp(56px, 6vw, 96px) clamp(24px, 4.5vw, 72px);
+}
+.blko-vm-home-hero--text .blko-vm-home-hero-title { max-width: 16ch; }
+@media (max-width: 749px) {
+  .blko-vm-home-hero--text .blko-vm-home-hero-frame { background: var(--color-bg-alt); }
+  .blko-vm-home-hero--text .blko-vm-home-hero-copy { gap: 14px; padding: 48px 20px; }
+}

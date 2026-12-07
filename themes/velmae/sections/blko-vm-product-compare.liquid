@@ -1,4 +1,4 @@
-{% comment %}round 04/12: before/after slider. Photos come from the product (custom.before_image, custom.after_image) or the section; hidden without both. PDPSIMPLE 07/12: the copy column is the heading and the shade finder link only, centred against the photo; claims live in Product claims. P7 HOWTO 07/12: with the demo switch on, the demo products also look for blko-vm-ba-<handle>-bare.webp and -on.webp; the pair shows only once both files load (the concealer swatches stay until then).{% endcomment %}
+{% comment %}Redesign 04/12: before/after slider. Photos come from the product (custom.before_image, custom.after_image) or the section; hidden without both. PDPSIMPLE 07/12: the copy column is the heading and the shade finder link only, centred against the photo; claims live in Product claims. P7 HOWTO 07/12: with the demo switch on, the demo products also look for blko-vm-ba-<handle>-bare.webp and -on.webp; the pair shows only once both files load (the concealer swatches stay until then).{% endcomment %}
 {% if product != blank %}
   {%- liquid
     assign details = product.metafields.custom

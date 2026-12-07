@@ -1,4 +1,4 @@
-/* Collection 01 - depth. V3 round, 04/12: 4-col board, editorial photo 2x2 beside the title, quiet filter bar, image-tile cards. */
+/* Collection 01 - depth. V3 redesign round, 04/12: 4-col board, editorial photo 2x2 beside the title, quiet filter bar, image-tile cards. */
 .blko-vm-collection { --vm-col-gap: 16px; --vm-tile-radius: min(var(--blko-vm-radius-image, 8px), 8px); padding-block: 12px clamp(56px, 7vw, 112px); }
 .blko-vm-collection-wrap { box-sizing: border-box; width: min(100% - clamp(32px, 6.7vw, 96px), 1400px); margin-inline: auto; }
 

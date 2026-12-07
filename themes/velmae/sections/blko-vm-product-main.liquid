@@ -375,6 +375,7 @@
           {% endif %}
           {% if details.ingredients.value != blank %}<details><summary>Ingredients</summary>{{ details.ingredients | metafield_tag }}</details>{% endif %}
           {% if details.how_to_use.value != blank %}<details><summary>How to use</summary>{{ details.how_to_use | metafield_tag }}</details>{% endif %}
+          {%- render 'blko-vm-product-facts', product: product, selected: selected -%}
         </div>
 
         <script type="application/json" data-vm-variants>
@@ -396,6 +397,7 @@
                 "title": {{ variant.title | json }},
                 "shade": {{ variant.option1 | json }},
                 "available": {{ variant.available | json }},
+                "sku": {{ variant.sku | default: "" | json }},
                 "image": {{ image | strip | json }},
                 "skin": {{ variant_skin_url | strip | json }},
                 "swatches": {% if variant_swatches != blank %}{{ variant_swatches | image_url: width: 1200 | json }}{% else %}{{ swatch_url | json }}{% endif %},

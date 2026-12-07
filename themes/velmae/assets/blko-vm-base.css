@@ -429,8 +429,17 @@ a.blko-vm-rating:hover .blko-vm-rating-count { text-decoration-thickness: 2px; }
 .blko-vm-theme .blko-vm-card :is(.blko-vm-card > .blko-vm-button, [data-select-shade], [data-card-add]) { padding-block: 10px; }
 
 /* Text wordmark when the store has no logo image (P0 04/12) */
-.blko-vm-logo-text { display: block; width: auto; max-width: 60vw; font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1; letter-spacing: -0.01em; color: currentColor; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 749px) { .blko-vm-logo-text { font-size: 22px; } }
+/* P2B 07/12: the wordmark sizes to its content. Long names step down a size and wrap (balanced), never an ellipsis. */
+.blko-vm-logo-text { display: block; width: auto; max-width: min(60vw, 420px); font-family: var(--blko-vm-font-heading, Georgia, serif); font-size: 28px; line-height: 1.05; letter-spacing: -0.01em; color: currentColor; white-space: normal; text-wrap: balance; overflow-wrap: break-word; }
+.blko-vm-logo-text--long { font-size: 24px; }
+.blko-vm-logo-text--xlong { font-size: 20px; }
+@media (max-width: 749px) {
+  .blko-vm-logo-text { font-size: 22px; }
+  .blko-vm-logo-text--long { font-size: 19px; }
+  .blko-vm-logo-text--xlong { font-size: 16px; }
+}
+/* Merchant logo image: Theme settings > Logo width, capped so it never crowds the header tools on a phone. */
+.blko-vm-logo-img { width: var(--blko-vm-logo-w, 140px); max-width: 100%; height: auto; }
 
 /* Shopify placeholder when a photo slot has no merchant image, no demo art and no store product (P0 PHOTO 04/12) */
 .blko-vm-media-placeholder { display: block; width: 100%; height: 100%; background: var(--color-card); fill: var(--color-text-muted); }

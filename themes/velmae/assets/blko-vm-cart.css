@@ -382,7 +382,7 @@
   .blko-vm-bag dialog[open] *, .blko-vm-count-tick { animation: none !important; }
 }
 
-/* round 04/12: 400px drawer, milestone bar shared with the page bag, gift panel, round steppers, promo disclosure, total rows, sticky footer. */
+/* Redesign 04/12: 400px drawer, milestone bar shared with the page bag, gift panel, round steppers, promo disclosure, total rows, sticky footer. */
 .blko-vm-bag--drawer > dialog { width: min(100%, 25.5rem); }
 .blko-vm-bag--drawer .blko-vm-bag-head { padding: .875rem 1.25rem; border-bottom: 1px solid var(--color-border); }
 .blko-vm-bag--drawer .blko-vm-bag-head h2 { font: 500 1.125rem/1.3 var(--blko-vm-font-body); letter-spacing: 0; }
@@ -462,7 +462,7 @@
 .blko-vm-bag--drawer .blko-vm-bag-ranges label > span { min-height: 2.25rem; font-size: .8125rem; }
 .blko-vm-bag--drawer .blko-vm-bag-pairing form .blko-vm-button { min-height: 2.5rem; margin-top: .5rem; }
 .blko-vm-bag--drawer .blko-vm-bag-recommendations :is(select, .blko-vm-button) { min-height: 2.5rem; font-size: .875rem; }
-/* fix 04/12: the add-on card is one compact row (range chips + Add) so it sits above the sticky footer on open; a soft fade at the end of the scroll area hints there is more. */
+/* Fix 04/12: the add-on card is one compact row (range chips + Add) so it sits above the sticky footer on open; a soft fade at the end of the scroll area hints there is more. */
 .blko-vm-bag--drawer .blko-vm-bag-pairing { align-items: start; padding: .875rem 1rem; }
 .blko-vm-bag--drawer .blko-vm-bag-pairing > div > .blko-vm-price { margin-block: .1rem .5rem; }
 .blko-vm-bag--drawer .blko-vm-bag-pairing form { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }

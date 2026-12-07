@@ -1,4 +1,4 @@
-{% comment %}round 04/12: product questions in a centred column. Product metafields first (custom.faq: JSON list of {"question","answer"}; custom.undertone; custom.packaging), then merchant blocks for this product. No default questions; hidden when there are none.{% endcomment %}
+{% comment %}Redesign 04/12: product questions in a centred column. Product metafields first (custom.faq: JSON list of {"question","answer"}; custom.undertone; custom.packaging), then merchant blocks for this product. No default questions; hidden when there are none.{% endcomment %}
 {% if product != blank %}
   {% assign details = product.metafields.custom %}
   {% capture items %}

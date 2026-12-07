@@ -26,6 +26,9 @@
   padding-block: clamp(40px, 4.5vw, 64px);
 }
 .blko-vm-footer-logo { display: block; width: 120px; height: auto; }
+/* P2B 07/12: fixed width for the demo artwork only; text sizes to its content, an image uses Logo width. */
+.blko-vm-footer-logo.blko-vm-logo-text { width: fit-content; max-width: 100%; }
+.blko-vm-footer-logo.blko-vm-logo-img { width: var(--blko-vm-logo-w, 140px); max-width: 100%; }
 .blko-vm-footer-line { margin: 16px 0 0; max-width: 28ch; font: 400 22px/1.2 var(--blko-vm-font-heading); }
 .blko-vm-footer-promises { display: grid; gap: 4px; margin-block-start: 24px !important; }
 .blko-vm-footer-promises li { font-size: 15px; line-height: 1.5; color: var(--color-text-muted); }

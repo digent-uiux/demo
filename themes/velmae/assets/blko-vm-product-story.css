@@ -1,4 +1,4 @@
-/* Velmae PDP below the buy box, round 04/12: claims band, before/after, results, ingredients panel, how to use, quote band, recycling, questions, reviews. Tokens only. */
+/* Velmae PDP below the buy box, Redesign 04/12: claims band, before/after, results, ingredients panel, how to use, quote band, recycling, questions, reviews. Tokens only. */
 .blko-vm-pdp-wrap { width:min(calc(100% - 48px),1400px); margin-inline:auto; }
 .blko-vm-pdp-section { padding-block:clamp(56px,6vw,96px) 0; background:var(--color-background); color:var(--color-text); }
 .blko-vm-pdp-heading { margin:0 0 20px; font:400 clamp(34px,3.6vw,56px)/1.04 var(--blko-vm-font-heading); letter-spacing:-.02em; }
@@ -254,3 +254,27 @@ blko-vm-demo-slot { display:contents; }
 /* Recycling and how-to steps: the list starts level with the heading, steps apart by space only. */
 .blko-vm-pdp-split--text > .blko-vm-pdp-copy > .blko-vm-pdp-steps { grid-row:1; margin-top:.5em; }
 @media (max-width:760px) { .blko-vm-pdp-split--text > .blko-vm-pdp-copy > .blko-vm-pdp-steps { grid-row:auto; margin-top:4px; } }
+
+/* P7 PDPLIVE 07/12: photo row from the product's own images. Three: one large + two stacked (their height follows the large one); two: side by side. */
+.blko-vm-pdp-strip-grid { display:grid; gap:16px; grid-template-columns:minmax(0,7fr) minmax(0,5fr); grid-template-rows:repeat(2,minmax(0,1fr)); }
+.blko-vm-pdp-strip-grid[data-count="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto; }
+.blko-vm-pdp-strip-item { position:relative; margin:0; overflow:hidden; border-radius:var(--blko-vm-radius-card, 8px); background:var(--color-card); min-height:0; }
+.blko-vm-pdp-strip-item img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
+.blko-vm-pdp-strip-grid[data-count="3"] .blko-vm-pdp-strip-item:first-child { grid-row:1 / span 2; aspect-ratio:6 / 7; }
+.blko-vm-pdp-strip-grid[data-count="2"] .blko-vm-pdp-strip-item { aspect-ratio:4 / 5; }
+@media (max-width:760px) {
+  .blko-vm-pdp-strip-grid { gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto; }
+  .blko-vm-pdp-strip-grid[data-count="3"] .blko-vm-pdp-strip-item:first-child { grid-column:1 / -1; grid-row:auto; aspect-ratio:4 / 5; }
+  .blko-vm-pdp-strip-grid[data-count="3"] .blko-vm-pdp-strip-item:not(:first-child) { aspect-ratio:1; }
+}
+/* P7 SYNC 07/12: right under the buy box (nothing visible between), the photo row starts one normal section gap below the buy box (the buy box already ends with its own bottom padding), not two. */
+.shopify-section:has(.blko-vm-product-grid) ~ .shopify-section > .blko-vm-pdp-strip,
+.blko-vm-product ~ .blko-vm-pdp-strip { padding-top:0; margin-top:calc(clamp(56px,6vw,96px) - 96px); }
+.shopify-section:has(.blko-vm-product-grid) ~ .shopify-section:has(> :is(section, div, aside, blko-vm-product-pairs, blko-vm-product-recs, blko-vm-product-recent):not([hidden])) ~ .shopify-section > .blko-vm-pdp-strip,
+.blko-vm-product ~ :is(section, div, aside, blko-vm-product-pairs):not([hidden]) ~ .blko-vm-pdp-strip { padding-top:clamp(56px,6vw,96px); margin-top:0; }
+@media (max-width:760px) {
+  .shopify-section:has(.blko-vm-product-grid) ~ .shopify-section > .blko-vm-pdp-strip,
+  .blko-vm-product ~ .blko-vm-pdp-strip { margin-top:calc(clamp(56px,6vw,96px) - 72px); }
+  .shopify-section:has(.blko-vm-product-grid) ~ .shopify-section:has(> :is(section, div, aside, blko-vm-product-pairs, blko-vm-product-recs, blko-vm-product-recent):not([hidden])) ~ .shopify-section > .blko-vm-pdp-strip,
+  .blko-vm-product ~ :is(section, div, aside, blko-vm-product-pairs):not([hidden]) ~ .blko-vm-pdp-strip { margin-top:0; }
+}

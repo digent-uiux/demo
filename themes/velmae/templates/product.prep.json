@@ -49,24 +49,33 @@
     },
     "product-pairings": {
       "type": "blko-vm-product-pairings",
-      "settings": {},
-      "disabled": true
+      "settings": {}
     },
     "product-recent": {
       "type": "blko-vm-product-recent",
+      "settings": {}
+    },
+    "product-media": {
+      "type": "blko-vm-product-media",
+      "settings": {}
+    },
+    "product-recs": {
+      "type": "blko-vm-product-recs",
       "settings": {}
     }
   },
   "order": [
     "product-main",
+    "product-pairings",
     "product-claims",
     "product-compare",
     "product-story",
+    "product-media",
     "product-quote",
     "product-recycle",
     "product-faq",
+    "product-recs",
     "product-reviews",
-    "product-pairings",
     "product-recent"
   ]
 }

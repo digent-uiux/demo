@@ -46,7 +46,7 @@
         <div data-blko-own>
           {% if customer %}
             <h2 class="blko-vm-h3">{{ section.settings.signed_in_heading | escape }}</h2>
-            <blko-vm-refer-share data-url="{{ share_url | escape }}" data-title="{{ shop.name | escape }}">
+            <blko-vm-refer-share data-url="{{ share_url | escape }}" data-title="{{ settings.logo_text | default: shop.name | escape }}">
               <label class="blko-vm-label" for="ReferLink-{{ section.id }}">{{ section.settings.link_label | escape }}</label>
               <div class="blko-vm-refer-hero__link">
                 <input class="blko-vm-input" id="ReferLink-{{ section.id }}" type="text" value="{{ share_url | escape }}" readonly>

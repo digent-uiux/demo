@@ -1,4 +1,4 @@
-/* Velmae PDP, round 04/12: vertical thumb strip + one-image stage, 440px buy box in the agreed order, sticky bottom bar. Tokens only. */
+/* Velmae PDP, Redesign 04/12: vertical thumb strip + one-image stage, 440px buy box in the agreed order, sticky bottom bar. Tokens only. */
 .blko-vm-product { display:block; }
 .blko-vm-product-grid { width:min(calc(100% - 48px),1400px); margin:auto; padding-block:24px 96px; display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,440px); gap:clamp(32px,4.5vw,72px); align-items:start; }
 
@@ -227,3 +227,13 @@ label.blko-vm-product-option, .blko-vm-product-option--plan > label { display:gr
 .blko-vm-product-sticky-shade a:hover, .blko-vm-product-sticky-shade a:focus-visible,
 .blko-vm-product-offer:hover .blko-vm-product-offer-cta, .blko-vm-product-offer:focus-visible .blko-vm-product-offer-cta,
 .blko-vm-product-rating a.blko-vm-rating:hover .blko-vm-rating-count, .blko-vm-product-rating a.blko-vm-rating:focus-visible .blko-vm-rating-count { text-decoration:underline; text-decoration-thickness:1px; }
+/* P7 PDPLIVE 07/12: product facts and policy excerpts in the details accordions. */
+.blko-vm-product-facts { display:grid; gap:8px; margin:0 0 16px; }
+.blko-vm-product-facts > div { display:grid; grid-template-columns:7em minmax(0,1fr); gap:12px; }
+.blko-vm-product-facts > div[hidden] { display:none; }
+.blko-vm-product-facts dt { color:var(--color-text); }
+.blko-vm-product-facts dd { margin:0; }
+.blko-vm-product-facts a, .blko-vm-product-policies a { color:inherit; text-underline-offset:3px; }
+.blko-vm-product-policies { display:grid; gap:12px; }
+.blko-vm-product-policies p { margin:0; }
+.blko-vm-product-policies strong { color:var(--color-text); font-weight:500; }
