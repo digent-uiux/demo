@@ -31,8 +31,11 @@
     </div>
     <div class="blko-vm-saved-card__body">
       <h2 class="blko-vm-card-name"><a class="blko-vm-saved-card__link" href="{{ shown.url | default: product.url }}">{{ product.title | escape }}</a></h2>
+      {%- comment -%} Always present (empty when no shade) so name, shade and price share lines across a row. {%- endcomment -%}
       {%- if saved_variant != blank and product.has_only_default_variant == false -%}
         <p class="blko-vm-saved-card__shade">{{ saved_variant.title | escape }}</p>
+      {%- else -%}
+        <p class="blko-vm-saved-card__shade" aria-hidden="true"></p>
       {%- endif -%}
       {% render 'blko-vm-price', variant: shown %}
     </div>
