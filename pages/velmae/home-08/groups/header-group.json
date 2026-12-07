@@ -1,0 +1,25 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-14": {
+      "type": "blko-announcement-14",
+      "settings": {
+        "scheme": "porcelain",
+        "message": "",
+        "band": "accent"
+      }
+    },
+    "header-41": {
+      "type": "blko-header-41",
+      "settings": {
+        "scheme": "porcelain",
+        "menu": "category-row"
+      }
+    }
+  },
+  "order": [
+    "announcement-14",
+    "header-41"
+  ]
+}

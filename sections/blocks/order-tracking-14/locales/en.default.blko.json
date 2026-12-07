@@ -1,0 +1,45 @@
+{
+  "blko_ui": {
+    "price": {
+      "from": "From",
+      "was": "Was",
+      "save": "Save"
+    },
+    "rating": {
+      "stars": "{{ value }} out of 5 stars"
+    },
+    "quantity": {
+      "label": "Quantity",
+      "decrease": "Decrease {{ label }}",
+      "increase": "Increase {{ label }}"
+    },
+    "field": {
+      "optional": "(optional)"
+    },
+    "option": {
+      "sold_out": "sold out"
+    },
+    "product": {
+      "save": "Save {{ title }}",
+      "add": "Add {{ title }} to bag",
+      "colors": "{{ count }} colours"
+    }
+  },
+  "blko": {
+    "order_tracking_14": {
+      "signed_in": "Open an order to check its shipping status or order your shade again.",
+      "order": "Order {{ name }}",
+      "status_link": "View shipping status",
+      "quantity": "Quantity {{ count }}",
+      "added": "Added",
+      "reorder_shade": "Reorder shade {{ shade }}",
+      "reorder": "Reorder",
+      "add_error": "Could not add this item. Try again.",
+      "unavailable": "Currently unavailable",
+      "no_orders": "You have no orders yet.",
+      "pages": "Orders pages",
+      "sign_in": "Sign in",
+      "contact": "Contact customer care"
+    }
+  }
+}

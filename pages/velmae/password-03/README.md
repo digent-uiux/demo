@@ -1,0 +1,28 @@
+# Password 03 - Velmae opening
+
+The Blocko page `password-03` (theme **Velmae**) as a Shopify OS 2.0 page: store opening page: the launch photo, the date, and a sign-up for early access, with the owner sign-in.
+
+Built from the Velmae library blocks (each one also lives on its own in `liquid/blocks/<id>/` with its README and
+settings table). Every block carries the Velmae look (colours, fonts, corners) in its own CSS, so the page needs no
+theme section and runs in any OS 2.0 theme.
+
+## Sections
+
+| Group / template | Section | Blocko variant |
+|---|---|---|
+| `password.password-03.json` | `blko-password-03` | Password 03 - Opening soon |
+
+## Files
+
+- `sections/`, `snippets/` (`blko-vm-*` are shared by every Velmae block, keep one copy), `assets/` (CSS, JS, fonts).
+- `locales/en.default.blko.json`.
+- `templates/password.password-03.json` (the real template) and `templates/index.password-03.json` (the same content, used by the local render tools only; don't install it).
+
+
+## Install
+
+1. Copy `sections/`, `snippets/`, `assets/` and `locales/` into the same folders of your theme. If the theme already has
+   `locales/en.default.json`, merge the `blko*` keys from `locales/en.default.blko.json` into it.
+2. Copy `templates/password.password-03.json` into the theme's `templates/` folder, then rename it to `password.json` (Shopify has one `password` template; this replaces the theme's).
+3. Theme Editor: pick menus, products, collections and photos. Left blank, the sections use your store's products and
+   Shopify placeholders; nothing is invented (no reviews, press or claims by default).

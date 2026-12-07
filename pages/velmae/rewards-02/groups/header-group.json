@@ -1,0 +1,16 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header-41": {
+      "type": "blko-header-41",
+      "settings": {
+        "scheme": "porcelain",
+        "menu": "category-row"
+      }
+    }
+  },
+  "order": [
+    "header-41"
+  ]
+}

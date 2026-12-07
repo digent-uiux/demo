@@ -1,0 +1,68 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer-32": {
+      "type": "blko-footer-32",
+      "settings": {
+        "scheme": "sand",
+        "commitments_heading": "Our promises"
+      },
+      "blocks": {
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer-help"
+          }
+        },
+        "menu-3": {
+          "type": "menu",
+          "settings": {
+            "heading": "About",
+            "menu": "footer-about"
+          }
+        },
+        "menu-4": {
+          "type": "menu",
+          "settings": {
+            "heading": "Programs",
+            "menu": "footer-programs"
+          }
+        },
+        "commitment-5": {
+          "type": "commitment",
+          "settings": {
+            "label": "How we pack",
+            "link": ""
+          }
+        },
+        "commitment-6": {
+          "type": "commitment",
+          "settings": {
+            "label": "Accessibility",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "menu-1",
+        "menu-2",
+        "menu-3",
+        "menu-4",
+        "commitment-5",
+        "commitment-6"
+      ]
+    }
+  },
+  "order": [
+    "footer-32"
+  ]
+}

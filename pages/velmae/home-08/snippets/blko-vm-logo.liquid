@@ -1,0 +1,11 @@
+{%- doc -%}
+  Store logo for the header, footer and password page (library block): the section's logo image, else the store name.
+  @param {string} class - Class for the image or text wordmark
+  @param {image} [logo] - The section's logo image
+  @param {number} [logo_width] - Logo width in px
+{%- enddoc -%}
+{%- if logo != blank -%}
+  {{ logo | image_url: width: 640 | image_tag: class: class, alt: shop.name, width: logo_width | default: 140, style: 'height:auto' }}
+{%- else -%}
+  <span class="{{ class }} blko-vm-logo-text">{{ shop.name | escape }}</span>
+{%- endif -%}
