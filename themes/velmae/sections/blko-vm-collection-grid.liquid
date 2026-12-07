@@ -40,27 +40,35 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% capture clear_url %}{{ shelf.url | default: routes.all_products_collection_url }}{% if sort != blank and sort != shelf.default_sort_by %}?sort_by={{ sort | escape }}{% endif %}{% endcapture %}
           {% if filters_active %}
-            <a class="blko-vm-link blko-vm-collection-clear" href="{{ shelf.url | default: routes.all_products_collection_url }}{% if sort != blank and sort != shelf.default_sort_by %}?sort_by={{ sort | escape }}{% endif %}">Clear all</a>
+            <a class="blko-vm-link blko-vm-collection-clear" href="{{ clear_url }}">Clear all</a>
           {% endif %}
         </div>
-        <blko-vm-collection-filters class="blko-vm-collection-facets">
+        <blko-vm-collection-filters class="blko-vm-collection-facets{% if shelf.filters.size == 0 %} blko-vm-collection-facets--sort{% endif %}">
           <details>
-            <summary>Filter and sort</summary>
+            <summary>{% if shelf.filters.size > 0 %}Filter and sort{% else %}Sort{% endif %}</summary>
             <form id="BrowseFilters-{{ section.id }}" action="{{ shelf.url | default: routes.all_products_collection_url }}" method="get">
               <div class="blko-vm-collection-sheet-head">
-                <h2>Filter and sort</h2>
+                <h2>{% if shelf.filters.size > 0 %}Filter and sort{% else %}Sort{% endif %}</h2>
                 <button class="blko-vm-collection-sheet-close" type="button" data-filters-close aria-label="Close filters" hidden>{% render 'blko-vm-icon', name: 'close' %}</button>
               </div>
-              {% if shelf.sort_options.size > 0 %}
+              {%- comment -%}Sort always shows. Shopify fills sort_options on a collection page; anywhere else (section on another template, a store without the list) the standard storefront sorts stand in, so the panel is never empty.{%- endcomment -%}
               <label class="blko-vm-collection-sort">Sort by
                 <select class="blko-vm-input" name="sort_by">
-                  {% for option in shelf.sort_options %}
-                    <option value="{{ option.value | escape }}"{% if option.value == sort %} selected{% endif %}>{{ option.name | escape }}</option>
-                  {% endfor %}
+                  {% if shelf.sort_options.size > 0 %}
+                    {% for option in shelf.sort_options %}
+                      <option value="{{ option.value | escape }}"{% if option.value == sort %} selected{% endif %}>{{ option.name | escape }}</option>
+                    {% endfor %}
+                  {% else %}
+                    {% assign sort_list = 'manual:Featured|best-selling:Best selling|price-ascending:Price, low to high|price-descending:Price, high to low|created-descending:Newest|title-ascending:Alphabetically, A-Z' | split: '|' %}
+                    {% for pair in sort_list %}
+                      {% assign sort_pair = pair | split: ':' %}
+                      <option value="{{ sort_pair[0] }}"{% if sort_pair[0] == sort %} selected{% endif %}>{{ sort_pair[1] }}</option>
+                    {% endfor %}
+                  {% endif %}
                 </select>
               </label>
-              {% endif %}
               {% for filter in shelf.filters %}
                 {% assign active_count = filter.active_values.size | default: 0 %}
                 {% if filter.type == 'price_range' %}
@@ -90,6 +98,7 @@
                 </details>
               {% endfor %}
               <button class="blko-vm-button blko-vm-button--outline" type="submit">Apply</button>
+              {% if filters_active %}<a class="blko-vm-link blko-vm-collection-sheet-clear" href="{{ clear_url }}">Clear all</a>{% endif %}
               <button class="blko-vm-button blko-vm-collection-sheet-done" type="button" data-filters-close hidden>Show {{ paginate.items }} {% if paginate.items == 1 %}product{% else %}products{% endif %}</button>
             </form>
           </details>
@@ -160,7 +169,7 @@
               {% assign card_id = section.id | append: '-collection-' | append: item.id %}
               <li class="blko-vm-collection-item" data-vm-reveal="up">
                 <div class="blko-vm-collection-card">
-                  {% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app %}
+                  {% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app, price_line: true %}
                   {% if item.metafields.custom.browse_badge.value != blank %}
                     <span class="blko-vm-collection-badge">{{ item.metafields.custom.browse_badge.value | escape }}</span>
                   {% endif %}
@@ -248,7 +257,7 @@
         <ul class="blko-vm-collection-rail-list" role="list" data-vm-rail data-vm-reveal="stagger">
           {% for item in rail.products limit: 9 %}
             {% assign card_id = section.id | append: '-rail-' | append: item.id %}
-            <li><div class="blko-vm-collection-card">{% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app %}</div></li>
+            <li><div class="blko-vm-collection-card">{% render 'blko-vm-product-card', product: item, id: card_id, demo: section.settings.demo, reviews_app: section.settings.reviews_app, price_line: true %}</div></li>
           {% endfor %}
         </ul>
       </div>

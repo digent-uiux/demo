@@ -22,7 +22,7 @@
 .blko-vm-collection-facets > details > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; transition: rotate var(--blko-vm-micro) ease-out; }
 .blko-vm-collection-facets > details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
 .blko-vm-collection-facets summary::-webkit-details-marker { display: none; }
-.blko-vm-collection-sheet-head, .blko-vm-collection-sheet-done { display: none; }
+.blko-vm-collection-sheet-head, .blko-vm-collection-sheet-done, .blko-vm-collection-sheet-clear { display: none; }
 .blko-vm-collection-facets form { display: grid; gap: 0; }
 .blko-vm-collection-group { position: relative; border-top: 1px solid var(--color-border); }
 .blko-vm-collection-group > summary { display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 500; cursor: pointer; list-style: none; }
@@ -43,6 +43,8 @@
   .blko-vm-collection-facets > details[open] > form { position: absolute; inset: calc(100% + 8px) 0 auto auto; width: min(100%, 960px); max-height: min(70vh, 640px); overflow-y: auto; box-sizing: border-box; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); align-items: start; gap: 0 28px; padding: 20px 24px 24px; border-radius: var(--vm-tile-radius); background: var(--color-background); box-shadow: var(--blko-vm-overlay-shadow); }
   .vm-motion .blko-vm-collection-facets > details[open] > form { animation: blko-vm-collection-drop var(--vm-overlay, 300ms) var(--vm-ease-ui, ease-out); }
   .blko-vm-collection-facets form > :is(.blko-vm-collection-sort, .blko-vm-collection-group) { border-top: 0; }
+  /* No store filters: a narrow sort dropdown, never a wide empty sheet (FILTER-BUG 07/12). */
+  .blko-vm-collection-facets--sort > details[open] > form { width: min(100%, 300px); grid-template-columns: minmax(0, 1fr); }
 }
 @keyframes blko-vm-collection-drop { from { opacity: 0; translate: 0 -6px; } }
 
@@ -92,7 +94,7 @@
 .blko-vm-collection-card .blko-vm-card-name a { text-decoration: none; }
 .blko-vm-collection-card .blko-vm-card-name a:hover { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
 .blko-vm-collection-card .blko-vm-card > .blko-vm-small { font-size: 15px; line-height: 1.4; color: var(--color-text); }
-.blko-vm-collection-card .blko-vm-card:has(.blko-vm-card-form) [data-card-price] { display: none; }
+/* Every card shows its price line (sale or not) so price and action sit on the same lines across a row (FILTER-BUG 07/12). */
 .blko-vm-collection-card .blko-vm-card-form { margin-block-start: auto; padding-block-start: 10px; }
 .blko-vm-collection-card .blko-vm-card > .blko-vm-button { margin-block-start: 10px; }
 .blko-vm-collection-card .blko-vm-card-form { min-width: 0; }
@@ -171,18 +173,23 @@ blko-vm-collection-more[data-clamp] .blko-vm-collection-seo-body { display: -web
   .blko-vm-collection-seo { text-align: start; }
   /* Mobile filter drawer from the left. */
   .blko-vm-collection-facets > details > summary { min-height: 44px; }
+  /* The bar's z-index 5 traps the drawer's own z-index; while the drawer is open the bar rises above the header (z 40) so the whole sheet is on top and tappable (FILTER-BUG 07/12). */
+  .blko-vm-collection-bar:has(.blko-vm-collection-facets > details[open]) { z-index: 70; }
   .blko-vm-collection-facets > details[open] > summary::before { content: ""; position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--color-text) 40%, transparent); }
   .blko-vm-collection-facets > details[open] > form { align-content: start; position: fixed; inset: 0 auto 0 0; z-index: 61; width: min(88vw, 380px); overflow-y: auto; box-sizing: border-box; padding: 0 20px 24px; background: var(--color-background); box-shadow: var(--blko-vm-overlay-shadow); }
   .vm-motion .blko-vm-collection-facets > details[open] > form { animation: vm-drawer-left var(--vm-overlay, 300ms) var(--vm-ease-ui, ease-out); }
   .blko-vm-collection-sheet-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; min-height: 60px; margin-inline: -20px; padding-inline: 20px 8px; background: var(--color-background); border-bottom: 1px solid var(--color-border); }
   .blko-vm-collection-sheet-head h2 { margin: 0; font-size: 18px; font-weight: 600; }
   .blko-vm-collection-sheet-close { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; }
+  .blko-vm-collection-sheet-clear { display: inline-flex; align-items: center; justify-self: center; min-height: 44px; margin-block-start: 12px; }
   .blko-vm-collection-sheet-done { display: inline-flex; justify-content: center; position: sticky; bottom: 16px; margin-block-start: 20px; width: 100%; }
   .blko-vm-collection-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .blko-vm-collection-prices { grid-column: 1 / -1; }
 }
 
 /* Motion (runtime in blko-vm-base): the bar rule draws in, images settle, cards rise in turn. */
+/* Only the hairline draws. Scaling the bar itself would make it the containing block of the fixed mobile drawer, which then reopens squeezed inside the bar after a filter change (FILTER-BUG 07/12). */
+.vm-motion .blko-vm-collection-bar[data-vm-reveal="draw"]:not(.blko-vm-none) { scale: none; transition: none; }
 .vm-motion .blko-vm-collection-bar[data-vm-reveal="draw"]::after { scale: 0 1; transition: scale 1100ms var(--vm-ease); }
 .vm-motion .blko-vm-collection-bar[data-vm-reveal="draw"].vm-in::after { scale: 1 1; }
 .vm-motion .blko-vm-collection-item[data-vm-reveal="up"] .blko-vm-card-image[data-card-image] { scale: 1.04; transition: scale 1400ms var(--vm-ease), opacity 400ms ease-out; }
